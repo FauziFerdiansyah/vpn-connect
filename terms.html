@@ -9,7 +9,7 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://fauzi.is-a.dev/vpn-connect/terms.html">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0c0704">
+<meta name="theme-color" content="#09090b">
 <link rel="icon" type="image/png" href="assets/snail.png">
 <link rel="apple-touch-icon" href="assets/snail.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +27,6 @@
 <body data-page="terms">
 
 <canvas id="ambient-canvas" aria-hidden="true"></canvas>
-<div class="ambient-veil" aria-hidden="true"></div>
 
 <nav class="nav" aria-label="Primary">
   <div class="nav-shell">
@@ -38,7 +37,6 @@
           <img class="brand-mark" src="assets/snail-turbo.webp" alt="VPN Connect" width="34" height="34">
         </picture>
         <span>VPN Connect</span>
-        <span class="brand-tag">v1.0.14</span>
       </a>
       <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navlinks">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -67,54 +65,78 @@
 </nav>
 
 <main class="wrap doc">
-  <div lang-block="en">
-    <h1>Terms of use</h1>
-    <p class="updated">Last updated December 2026.</p>
+  <div lang-block="en" class="doc-stack">
+    <div class="doc-hero">
+      <h1>Terms of use</h1>
+      <p class="updated">Last updated December 2026.</p>
+    </div>
 
-    <h2>The software</h2>
-    <p>VPN Connect is free, open-source software: the Android app under GPL-3.0, the macOS and Windows apps and this site under their own licenses in their repositories. The bundled OpenVPN binaries keep their own licenses.</p>
+    <section class="doc-card">
+      <h2>The software</h2>
+      <p>VPN Connect is free, open-source software: the Android app under GPL-3.0, the macOS and Windows apps and this site under their own licenses in their repositories. The bundled OpenVPN binaries keep their own licenses.</p>
+    </section>
 
-    <h2>Your responsibilities</h2>
-    <ul>
-      <li>Only connect to servers you own or are allowed to use.</li>
-      <li>Keep your <code>.vpnc</code> backups and their passphrases safe. A backup holds your whole configuration; whoever opens it can use your account.</li>
-      <li>The emulator relay and backups are local features; use them on networks you trust.</li>
-      <li>Self-signed releases are exactly that: download only from this site or the official GitHub releases and verify the app signature or hash if you doubt a copy.</li>
-    </ul>
+    <section class="doc-card">
+      <h2>Your responsibilities</h2>
+      <ul>
+        <li>Only connect to servers you own or are allowed to use.</li>
+        <li>Keep your <code>.vpnc</code> backups and their passphrases safe. A backup holds your whole configuration; whoever opens it can use your account.</li>
+        <li>The emulator relay and backups are local features; use them on networks you trust.</li>
+        <li>Self-signed releases are exactly that: download only from this site or the official GitHub releases and verify the app signature or hash if you doubt a copy.</li>
+      </ul>
+    </section>
 
-    <h2>No warranty</h2>
-    <p>The apps are provided "as is", without warranty of any kind. That includes uptime, the VPN reconnecting in every situation, fitness for a particular purpose, and that the software is bug-free. The project is maintained in spare time; fixes and features land when they land.</p>
+    <section class="doc-card">
+      <h2>No warranty</h2>
+      <p>The apps are provided "as is", without warranty of any kind. That includes uptime, the VPN reconnecting in every situation, fitness for a particular purpose, and that the software is bug-free. The project is maintained in spare time; fixes and features land when they land.</p>
+    </section>
 
-    <h2>Liability</h2>
-    <p>To the extent the law allows, the developer is not liable for any damage, data loss, or downtime arising from using the apps, including connecting through or failing to connect through your VPN server.</p>
+    <section class="doc-card">
+      <h2>Liability</h2>
+      <p>To the extent the law allows, the developer is not liable for any damage, data loss, or downtime arising from using the apps, including connecting through or failing to connect through your VPN server.</p>
+    </section>
 
-    <h2>Changes</h2>
-    <p>These terms may change; the current version lives on this page and in the repository history.</p>
+    <section class="doc-card">
+      <h2>Changes</h2>
+      <p>These terms may change; the current version lives on this page and in the repository history.</p>
+    </section>
   </div>
 
-  <div lang-block="id">
-    <h1>Ketentuan penggunaan</h1>
-    <p class="updated">Terakhir diperbarui Desember 2026.</p>
+  <div lang-block="id" class="doc-stack">
+    <div class="doc-hero">
+      <h1>Ketentuan penggunaan</h1>
+      <p class="updated">Terakhir diperbarui Desember 2026.</p>
+    </div>
 
-    <h2>Perangkat lunaknya</h2>
-    <p>VPN Connect adalah perangkat lunak gratis dan open source: app Android di bawah GPL-3.0, app macOS dan Windows serta situs ini di bawah lisensinya masing-masing di repositori. Biner OpenVPN yang dibawa tetap memakai lisensinya sendiri.</p>
+    <section class="doc-card">
+      <h2>Perangkat lunaknya</h2>
+      <p>VPN Connect adalah perangkat lunak gratis dan open source: app Android di bawah GPL-3.0, app macOS dan Windows serta situs ini di bawah lisensinya masing-masing di repositori. Biner OpenVPN yang dibawa tetap memakai lisensinya sendiri.</p>
+    </section>
 
-    <h2>Tanggung jawabmu</h2>
-    <ul>
-      <li>Hanya sambungkan ke server yang kamu miliki atau boleh kamu pakai.</li>
-      <li>Jaga cadangan <code>.vpnc</code> dan kata sandinya. Cadangan memuat seluruh konfigurasimu; siapa pun yang membukanya bisa memakai akunmu.</li>
-      <li>Relay emulator dan cadangan adalah fitur lokal; pakai di jaringan yang kamu percaya.</li>
-      <li>Rilis bertanda tangan sendiri memang begitu: unduh hanya dari situs ini atau rilis GitHub resmi, dan periksa tanda tangan atau hash app kalau ragu.</li>
-    </ul>
+    <section class="doc-card">
+      <h2>Tanggung jawabmu</h2>
+      <ul>
+        <li>Hanya sambungkan ke server yang kamu miliki atau boleh kamu pakai.</li>
+        <li>Jaga cadangan <code>.vpnc</code> dan kata sandinya. Cadangan memuat seluruh konfigurasimu; siapa pun yang membukanya bisa memakai akunmu.</li>
+        <li>Relay emulator dan cadangan adalah fitur lokal; pakai di jaringan yang kamu percaya.</li>
+        <li>Rilis bertanda tangan sendiri memang begitu: unduh hanya dari situs ini atau rilis GitHub resmi, dan periksa tanda tangan atau hash app kalau ragu.</li>
+      </ul>
+    </section>
 
-    <h2>Tanpa garansi</h2>
-    <p>App disediakan "sebagaimana adanya", tanpa garansi bentuk apa pun. Termasuk uptime, keberhasilan sambung ulang VPN di setiap situasi, kesesuaian untuk tujuan tertentu, dan bebas bug. Proyek ini dirawat di waktu luang; perbaikan dan fitur datang saat datang.</p>
+    <section class="doc-card">
+      <h2>Tanpa garansi</h2>
+      <p>App disediakan "sebagaimana adanya", tanpa garansi bentuk apa pun. Termasuk uptime, keberhasilan sambung ulang VPN di setiap situasi, kesesuaian untuk tujuan tertentu, dan bebas bug. Proyek ini dirawat di waktu luang; perbaikan dan fitur datang saat datang.</p>
+    </section>
 
-    <h2>Tanggung jawab hukum</h2>
-    <p>Sepanjang diizinkan hukum, pembuat tidak bertanggung jawab atas kerusakan, kehilangan data, atau downtime yang timbul dari penggunaan app, termasuk tersambung lewat atau gagal tersambung lewat server VPN-mu.</p>
+    <section class="doc-card">
+      <h2>Tanggung jawab hukum</h2>
+      <p>Sepanjang diizinkan hukum, pembuat tidak bertanggung jawab atas kerusakan, kehilangan data, atau downtime yang timbul dari penggunaan app, termasuk tersambung lewat atau gagal tersambung lewat server VPN-mu.</p>
+    </section>
 
-    <h2>Perubahan</h2>
-    <p>Ketentuan ini bisa berubah; versi terkini ada di halaman ini dan di riwayat repositori.</p>
+    <section class="doc-card">
+      <h2>Perubahan</h2>
+      <p>Ketentuan ini bisa berubah; versi terkini ada di halaman ini dan di riwayat repositori.</p>
+    </section>
   </div>
 </main>
 
@@ -152,7 +174,7 @@
       <span class="foot-hint" data-i18n="wordband-hint">Move cursor or click through the dots</span>
     </div>
   </div>
-  <div class="wordband" data-wordmark-band data-wordmark="VPN Connect" data-font='"Darker Grotesque","Geist",sans-serif' data-weight="900" data-ink="#f8f1e6" data-ink-light="#221409" data-warm="#f59e0b" data-crop="0.14" aria-label="VPN Connect">
+  <div class="wordband" data-wordmark-band data-wordmark="VPN Connect" data-font='"Darker Grotesque","Geist",sans-serif' data-weight="900" data-ink="#f7f5f2" data-ink-light="#1a1510" data-warm="#f59e0b" data-crop="0.14" aria-label="VPN Connect">
     <canvas aria-hidden="true"></canvas>
   </div>
 </footer>

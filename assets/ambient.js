@@ -153,28 +153,28 @@
     '  float r = length(d);',
     '  float aa = 1.5 / u_radius;',
     '',
-    '  // Studio backdrop radial gradient',
+    '  // Studio backdrop radial gradient (sleek carbon-obsidian in dark, warm ivory in light)',
     '  float bgR = length((px - vec2(u_res.x*0.64, u_res.y*0.44)) / max(u_res.x, u_res.y));',
-    '  vec3 dBg = mix(vec3(0.118, 0.062, 0.024), vec3(0.028, 0.015, 0.008), smoothstep(0.0, 0.85, bgR));',
-    '  vec3 lBg = mix(vec3(1.000, 0.958, 0.882), vec3(0.968, 0.916, 0.838), smoothstep(0.0, 0.85, bgR));',
+    '  vec3 dBg = mix(vec3(0.082, 0.068, 0.062), vec3(0.032, 0.032, 0.038), smoothstep(0.0, 0.85, bgR));',
+    '  vec3 lBg = mix(vec3(1.000, 0.976, 0.935), vec3(0.982, 0.955, 0.912), smoothstep(0.0, 0.85, bgR));',
     '  vec3 bg = mix(dBg, lBg, u_light);',
     '',
     '  // Soft outer golden atmospheric halo around the globe',
     '  float outerHalo = exp(-max(0.0, r - 0.82) * 3.1) * smoothstep(1.65, 0.95, r);',
-    '  bg += mix(vec3(0.96, 0.56, 0.08) * 0.22, vec3(0.98, 0.66, 0.16) * 0.16, u_light) * outerHalo;',
+    '  bg += mix(vec3(0.98, 0.56, 0.08) * 0.20, vec3(0.98, 0.68, 0.20) * 0.14, u_light) * outerHalo;',
     '',
     '  // Sculpted 3D sphere shading inside r <= 1.0',
     '  float mask = smoothstep(1.0 + aa, 1.0 - aa, r);',
     '  float lightOff = length(d - vec2(-0.30, -0.28));',
-    '  vec3 dSph = mix(vec3(0.17, 0.088, 0.038), vec3(0.068, 0.036, 0.018), smoothstep(0.08, 0.95, lightOff));',
-    '  dSph += vec3(0.96, 0.58, 0.12) * pow(clamp(r, 0.0, 1.0), 4.2) * 0.28;',
-    '  vec3 lSph = mix(vec3(1.00, 0.985, 0.95), vec3(0.975, 0.885, 0.745), smoothstep(0.08, 0.98, lightOff));',
-    '  lSph = mix(lSph, vec3(0.93, 0.70, 0.40), pow(clamp(r, 0.0, 1.0), 3.6) * 0.34);',
+    '  vec3 dSph = mix(vec3(0.115, 0.098, 0.092), vec3(0.048, 0.048, 0.056), smoothstep(0.08, 0.95, lightOff));',
+    '  dSph += vec3(0.98, 0.56, 0.10) * pow(clamp(r, 0.0, 1.0), 4.2) * 0.26;',
+    '  vec3 lSph = mix(vec3(1.00, 0.992, 0.975), vec3(0.985, 0.935, 0.855), smoothstep(0.08, 0.98, lightOff));',
+    '  lSph = mix(lSph, vec3(0.96, 0.78, 0.52), pow(clamp(r, 0.0, 1.0), 3.6) * 0.28);',
     '  vec3 col = mix(bg, mix(dSph, lSph, u_light), mask);',
     '',
     '  // Razor-sharp Fresnel limb ring at r == 1.0',
     '  float rim = exp(-abs(r - 1.0) * (u_radius * 0.55));',
-    '  col += mix(vec3(1.0, 0.76, 0.26) * 0.36, vec3(0.86, 0.48, 0.06) * 0.26, u_light) * rim;',
+    '  col += mix(vec3(1.0, 0.72, 0.22) * 0.38, vec3(0.92, 0.56, 0.12) * 0.22, u_light) * rim;',
     '',
     '  gl_FragColor = vec4(clamp(col + dither(gl_FragCoord.xy), 0.0, 1.0), 1.0);',
     '}'
@@ -213,10 +213,11 @@
     '  if (d > 0.5) discard;',
     '  float aa = smoothstep(0.5, 0.28, d);',
     '  float front = smoothstep(-0.08, 0.85, v_z);',
-    '  float alpha = v_z < 0.0 ? 0.11 : mix(0.28, 0.96, front);',
-    '  vec3 dCol = mix(vec3(0.95, 0.65, 0.24), vec3(1.00, 0.92, 0.76), front);',
-    '  vec3 lCol = mix(vec3(0.76, 0.42, 0.10), vec3(0.54, 0.22, 0.03), front);',
-    '  gl_FragColor = vec4(mix(dCol, lCol, u_light), aa * alpha);',
+    '  float dAlpha = v_z < 0.0 ? 0.10 : mix(0.28, 0.94, front);',
+    '  float lAlpha = v_z < 0.0 ? 0.07 : mix(0.18, 0.54, front);',
+    '  vec3 dCol = mix(vec3(0.96, 0.62, 0.16), vec3(1.00, 0.91, 0.72), front);',
+    '  vec3 lCol = mix(vec3(0.88, 0.54, 0.18), vec3(0.76, 0.40, 0.08), front);',
+    '  gl_FragColor = vec4(mix(dCol, lCol, u_light), aa * mix(dAlpha, lAlpha, u_light));',
     '}'
   ].join('\n');
 
@@ -390,14 +391,21 @@
   var lightMix = isLight ? 1.0 : 0.0, targetLight = lightMix;
   var raf = 0, simTime = 0, lastFrame = 0, paused = false;
 
-  function resize() {
-    w = Math.max(320, window.innerWidth);
-    h = Math.max(320, window.innerHeight);
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function resize(force) {
+    var nw = Math.max(320, window.innerWidth);
+    var nh = Math.max(320, window.innerHeight);
+    var ndpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Ignore mobile browser URL-bar hide/show height jitter during scroll so WebGL never clears & blinks
+    if (!force && nw === w && ndpr === dpr && Math.abs(nh - h) < 160) return;
+    w = nw;
+    h = nh;
+    dpr = ndpr;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
     docMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    // Render synchronously immediately after buffer resize so no cleared blank frame ever flashes
+    render(performance.now());
   }
 
   function updateScroll() {
@@ -457,9 +465,10 @@
     lightMix += (targetLight - lightMix) * Math.min(1, dt * 10.0);
 
     var mobile = w < 860;
-    var cx = (mobile ? w * 0.50 : w * (0.63 - Math.sin(scrollP * Math.PI) * 0.14)) * dpr;
-    var cy = (mobile ? h * 0.64 : h * (0.52 + Math.sin(scrollP * Math.PI * 2) * 0.05)) * dpr;
-    var R = (mobile ? Math.min(w, h) * 0.46 : Math.min(w * 0.36, h * 0.52)) * dpr;
+    // Frame the globe cleanly on the right side on desktop so left editorial text stays unobstructed
+    var cx = (mobile ? w * 0.50 : w * (0.76 - Math.sin(scrollP * Math.PI) * 0.06)) * dpr;
+    var cy = (mobile ? h * 0.68 : h * (0.50 + Math.sin(scrollP * Math.PI * 2) * 0.04)) * dpr;
+    var R = (mobile ? Math.min(w, h) * 0.44 : Math.min(w * 0.30, h * 0.47)) * dpr;
 
     var rotY = -1.92 - simTime * 0.11 - scrollP * 2.1 - (mx - 0.5) * 0.58;
     var rotX = 0.22 + (my - 0.5) * 0.42 + Math.sin(simTime * 0.22) * 0.035;
@@ -547,7 +556,7 @@
     targetLight = (e.detail && e.detail.theme === 'light') ? 1.0 : 0.0;
     kick();
   });
-  window.addEventListener('resize', function () { resize(); kick(); }, { passive: true });
+  window.addEventListener('resize', function () { resize(false); kick(); }, { passive: true });
   window.addEventListener('scroll', updateScroll, { passive: true });
   window.addEventListener('pointermove', function (e) {
     if (e.pointerType !== 'mouse') return;
@@ -562,7 +571,7 @@
     motion.addEventListener('change', function () { kick(); });
   }
 
-  resize();
+  resize(true);
   updateScroll();
   kick();
 })();

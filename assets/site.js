@@ -15,7 +15,7 @@
       'nav-privacy': 'Privacy',
       'nav-terms': 'Terms',
 
-      'hero-eyebrow': 'OpenVPN SCRV1 + TOTP · Free & Open Source',
+      'hero-eyebrow': 'For macOS, Windows, and Android',
       'hero-title': 'One OpenVPN profile.<br><em>Every device</em> you work on.',
       'hero-sub': 'Native macOS, Windows, and Android clients built around the same profile, the same encrypted .vpnc backups, and a supervisor that reconnects cleanly after sleep, Wi-Fi switches, and dropped tunnels.',
       'cta-mac': 'Download for macOS',
@@ -106,7 +106,7 @@
       'nav-privacy': 'Privasi',
       'nav-terms': 'Ketentuan',
 
-      'hero-eyebrow': 'OpenVPN SCRV1 + TOTP · Gratis & Open Source',
+      'hero-eyebrow': 'Untuk macOS, Windows, dan Android',
       'hero-title': 'Satu profil OpenVPN.<br><em>Semua perangkat</em> kerjamu.',
       'hero-sub': 'Klien native untuk macOS, Windows, dan Android dengan format profil yang sama, cadangan .vpnc terenkripsi yang saling tukar, dan supervisor yang otomatis menyambung ulang setelah sleep atau pindah Wi-Fi.',
       'cta-mac': 'Unduh untuk macOS',
@@ -240,7 +240,7 @@
       try { localStorage.setItem('vc-theme', theme); } catch (e) {}
     }
     var metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#fdf8f0' : '#0c0704');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#fdfaf5' : '#09090b');
     var btn = document.getElementById('theme-toggle');
     if (btn) btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
     window.dispatchEvent(new CustomEvent('vc-theme', { detail: { theme: theme } }));
