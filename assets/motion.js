@@ -11,15 +11,19 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   var finePointer = window.matchMedia('(pointer: fine)');
 
-  /* ---------- 1. Initialize AOS (Animate On Scroll) ---------- */
+  /* ---------- 1. Initialize AOS (Animate On Scroll) with silky blur-dissolve ---------- */
   if (window.AOS) {
     window.AOS.init({
-      duration: 720,
+      duration: 860,
       easing: 'ease-out-cubic',
       once: true,
-      offset: 48,
+      offset: 20,
       disable: function () { return reduced.matches; }
     });
+    window.addEventListener('load', function () { window.AOS.refresh(); });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { window.AOS.refresh(); });
+    }
   }
 
   /* ---------- 2. Header scroll beam + scroll-driven vertical section rails ---------- */

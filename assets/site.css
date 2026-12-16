@@ -10,16 +10,16 @@
   --surface-hover: rgba(255, 228, 184, 0.065);
   --nav-bg: rgba(18, 10, 5, 0.58);
   --nav-bg-scrolled: rgba(14, 8, 4, 0.84);
-  --ink: #f8f1e6;
-  --ink-dim: #c7b59e;
-  --ink-faint: #92816b;
+  --ink: #faf3ea;
+  --ink-dim: #ddd0be;
+  --ink-faint: #a8957e;
   --accent: #f59e0b;
   --accent-bright: #fbbf24;
   --accent-coral: #f06d44;
   --btn-ink: #1b0e02;
-  --edge: rgba(255, 224, 178, 0.14);
+  --edge: rgba(255, 224, 178, 0.15);
   --edge-strong: rgba(255, 230, 190, 0.28);
-  --veil: linear-gradient(180deg, rgba(12, 7, 4, 0.12) 0%, rgba(12, 7, 4, 0.22) 55%, rgba(10, 6, 3, 0.58) 100%);
+  --veil: linear-gradient(180deg, rgba(10, 5, 3, 0.26) 0%, rgba(10, 5, 3, 0.34) 55%, rgba(8, 4, 2, 0.64) 100%);
   --footer-bg: linear-gradient(180deg, rgba(16, 9, 4, 0.58) 0%, rgba(10, 6, 3, 0.92) 58%, #080402 100%);
   --shadow-lg: 0 32px 84px rgba(0, 0, 0, 0.58);
   --shadow-md: 0 14px 38px rgba(0, 0, 0, 0.36);
@@ -1224,4 +1224,31 @@ html[lang="id"] [lang-block="id"] { display: block; }
   html { scroll-behavior: auto; }
   .snail-cruiser { animation: none; }
   .btn, .faq-arrow svg { transition: none; }
+  [data-aos] { filter: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+/* ---------- Smooth optical blur-dissolve on Hero & AOS (never snaps or blinks) ---------- */
+@keyframes heroFocusIn {
+  0% { opacity: 0; filter: blur(10px); transform: translateY(14px); }
+  100% { opacity: 1; filter: blur(0px); transform: translateY(0); }
+}
+.hero-copy {
+  animation: heroFocusIn 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-stage {
+  animation: heroFocusIn 860ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both;
+}
+
+body [data-aos] {
+  filter: blur(10px);
+  will-change: transform, opacity, filter;
+  transition-property: transform, opacity, filter !important;
+  transition-duration: 860ms !important;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+body [data-aos].aos-animate {
+  filter: blur(0px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy, .hero-stage { animation: none; filter: none; opacity: 1; transform: none; }
 }
