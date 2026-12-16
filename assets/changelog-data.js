@@ -49,18 +49,37 @@ var CHANGELOG = {
   }
 };
 
-/* Renders one platform's entries into #cl-list, in the site language. */
+/* Renders one platform's entries into #cl-list, in the site language. Older releases stay folded until asked for. */
+var CL_VISIBLE = 3;
+var clExpanded = {};
 function renderChangelog(platform) {
   var data = CHANGELOG[platform];
   var host = document.getElementById('cl-list');
   if (!data || !host) return;
   var lang = window.siteLang ? window.siteLang() : 'en';
+  var open = !!clExpanded[platform];
+  var shown = open ? data.entries : data.entries.slice(0, CL_VISIBLE);
   var html = '';
-  data.entries.forEach(function (e) {
+  shown.forEach(function (e) {
     var lines = lang === 'id' ? e.id : e.en;
     html += '<article class="cl-entry"><div class="cl-top"><span class="cl-ver">v' + e.v + '</span><a class="cl-link" href="' + data.repo + '/tag/v' + e.v + '" rel="noopener">' + (lang === 'id' ? 'lihat rilis' : 'view release') + ' ↗</a></div><ul>';
     lines.forEach(function (l) { html += '<li>' + l + '</li>'; });
     html += '</ul></article>';
   });
+  var hidden = data.entries.length - CL_VISIBLE;
+  if (hidden > 0) {
+    var label = open
+      ? (lang === 'id' ? 'Sembunyikan rilis lama' : 'Hide older releases')
+      : (lang === 'id' ? 'Tampilkan ' + hidden + ' rilis lama' : 'Show ' + hidden + ' older releases');
+    html += '<button type="button" class="cl-more" aria-expanded="' + open + '">' + label + '</button>';
+  }
   host.innerHTML = html;
+  var more = host.querySelector('.cl-more');
+  if (more) more.addEventListener('click', function () {
+    clExpanded[platform] = !open;
+    renderChangelog(platform);
+    if (open) host.scrollIntoView({ block: 'start' });
+    if (window.AOS && AOS.refresh) AOS.refresh();
+    window.dispatchEvent(new Event('resize'));
+  });
 }
