@@ -1,39 +1,66 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
 <title>FAQ — VPN Connect</title>
 <meta name="description" content="VPN Connect FAQ: emulator HTTP relay, UDP vs TCP, credentials storage, restoring the internet after a drop, encrypted .vpnc backups, and in-app updates.">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://fauzi.is-a.dev/vpn-connect/faq.html">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0c0704">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FAQ — VPN Connect">
+<meta property="og:description" content="Answers for the macOS, Windows, and Android VPN Connect clients.">
+<meta property="og:url" content="https://fauzi.is-a.dev/vpn-connect/faq.html">
+<meta property="og:image" content="https://fauzi.is-a.dev/vpn-connect/assets/snail.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
+  "@graph": [
     {
-      "@type": "Question",
-      "name": "Does the VPN cover an Android emulator on my PC or Mac?",
-      "acceptedAnswer": { "@type": "Answer", "text": "NAT emulators already route through the host VPN. For bridged or Hyper-V emulators, enable Settings > Network > Share the VPN with emulators on Mac or Windows and set the emulator HTTP proxy to the shown host address on port 8866." }
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "VPN Connect", "item": "https://fauzi.is-a.dev/vpn-connect/" },
+        { "@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://fauzi.is-a.dev/vpn-connect/faq.html" }
+      ]
     },
     {
-      "@type": "Question",
-      "name": "UDP or TCP, which should I pick?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Match your .ovpn profile and server. UDP is usually faster and is OpenVPN's default; TCP gets through networks that block or throttle UDP. Picking a profile fills server, port, and protocol automatically." }
-    },
-    {
-      "@type": "Question",
-      "name": "Where do my password and TOTP seed live?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Only on your device in OS-protected storage, handed to OpenVPN over its local management socket and never written to a file, a log, or sent anywhere." }
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the VPN cover an Android emulator on my PC or Mac?",
+          "acceptedAnswer": { "@type": "Answer", "text": "NAT emulators already route through the host VPN. For bridged or Hyper-V emulators, enable Settings > Network > Share the VPN with emulators on Mac or Windows and set the emulator HTTP proxy to the shown host address on port 8866." }
+        },
+        {
+          "@type": "Question",
+          "name": "UDP or TCP, which should I pick?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Match your .ovpn profile and server. UDP is usually faster and is OpenVPN's default; TCP gets through networks that block or throttle UDP. Picking a profile fills server, port, and protocol automatically." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do my password and TOTP seed live?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Only on your device in OS-protected storage, handed to OpenVPN over its local management socket and never written to a file, a log, or sent anywhere." }
+        }
+      ]
     }
   ]
 }
 </script>
 <link rel="icon" type="image/png" href="assets/snail.png">
+<link rel="apple-touch-icon" href="assets/snail.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@700;800;900&family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  try {
+    var t = localStorage.getItem('vc-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/aos.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body data-page="faq">
@@ -45,13 +72,13 @@
   <div class="nav-shell">
     <div class="nav-in">
       <a class="brand" href="./">
-        <img class="brand-mark" src="assets/snail.png" alt="VPN Connect logo" width="30" height="30">
+        <picture class="brand-mark-wrap">
+          <source srcset="assets/snail.png" media="(prefers-reduced-motion: reduce)">
+          <img class="brand-mark" src="assets/snail-turbo.webp" alt="VPN Connect" width="34" height="34">
+        </picture>
         <span>VPN Connect</span>
         <span class="brand-tag">v1.0.13</span>
       </a>
-      <div class="header-cruise" aria-hidden="true">
-        <span class="header-cruise-snail"><img src="assets/snail.png" alt="" width="19" height="19"></span>
-      </div>
       <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navlinks">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -61,10 +88,16 @@
         <a href="faq.html" aria-current="page" data-i18n="nav-faq">FAQ</a>
         <a href="privacy.html" data-i18n="nav-privacy">Privacy</a>
         <a href="terms.html" data-i18n="nav-terms">Terms</a>
-        <span class="lang" role="group" aria-label="Language">
-          <button type="button" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" data-lang="id" aria-pressed="false">ID</button>
-        </span>
+        <div class="nav-controls">
+          <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to light mode" title="Toggle theme">
+            <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+            <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <span class="lang" role="group" aria-label="Language">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="id" aria-pressed="false">ID</button>
+          </span>
+        </div>
       </div>
     </div>
     <div class="nav-rail" aria-hidden="true">
@@ -74,8 +107,8 @@
 </nav>
 
 <main class="wrap doc">
-  <h1>FAQ</h1>
-  <p class="updated"><span lang-block="en">Answers for the macOS, Windows, and Android apps.</span><span lang-block="id">Jawaban untuk app macOS, Windows, dan Android.</span></p>
+  <h1 data-aos="fade-up">FAQ</h1>
+  <p class="updated" data-aos="fade-up" data-aos-delay="50"><span lang-block="en">Answers for the macOS, Windows, and Android apps.</span><span lang-block="id">Jawaban untuk app macOS, Windows, dan Android.</span></p>
 
   <div lang-block="en" class="faq-list">
     <details class="faq-item" open>
@@ -184,12 +217,12 @@
 
 <footer class="site-footer">
   <div class="snail-track" aria-hidden="true">
-    <span class="snail-cruiser"><img src="assets/snail.png" alt="" width="26" height="26"></span>
+    <span class="snail-cruiser"><img src="assets/snail-turbo.webp" alt="" width="30" height="30"></span>
   </div>
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="./"><img class="brand-mark" src="assets/snail.png" alt="" width="30" height="30"><span>VPN Connect</span></a>
+        <a class="brand" href="./"><img class="brand-mark" src="assets/snail.png" alt="VPN Connect static logo" width="32" height="32"><span>VPN Connect</span></a>
         <p class="foot-brand-copy" data-i18n="foot-brand-p">OpenVPN SCRV1 + TOTP client for macOS, Windows, and Android. Zero telemetry, zero subscriptions.</p>
       </div>
       <div class="foot-col">
@@ -216,11 +249,12 @@
       <span class="foot-hint" data-i18n="wordband-hint">Move cursor or click through the dots</span>
     </div>
   </div>
-  <div class="wordband" data-wordmark-band data-wordmark="VPN Connect" data-font='"Bricolage Grotesque","Plus Jakarta Sans",sans-serif' data-weight="800" data-ink="#f7efe2" data-warm="#f59e0b" data-crop="0.14" aria-label="VPN Connect">
+  <div class="wordband" data-wordmark-band data-wordmark="VPN Connect" data-font='"Darker Grotesque","Geist",sans-serif' data-weight="900" data-ink="#f8f1e6" data-ink-light="#221409" data-warm="#f59e0b" data-crop="0.14" aria-label="VPN Connect">
     <canvas aria-hidden="true"></canvas>
   </div>
 </footer>
 
+<script src="assets/aos.js"></script>
 <script src="assets/ambient.js"></script>
 <script src="assets/motion.js"></script>
 <script src="assets/wordmark.js"></script>

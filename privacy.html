@@ -1,16 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
 <title>Privacy — VPN Connect</title>
 <meta name="description" content="VPN Connect privacy policy: what stays on your device, what leaves it, and what this site collects.">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://fauzi.is-a.dev/vpn-connect/privacy.html">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0c0704">
 <link rel="icon" type="image/png" href="assets/snail.png">
+<link rel="apple-touch-icon" href="assets/snail.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@700;800;900&family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  try {
+    var t = localStorage.getItem('vc-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/aos.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body data-page="privacy">
@@ -22,13 +33,13 @@
   <div class="nav-shell">
     <div class="nav-in">
       <a class="brand" href="./">
-        <img class="brand-mark" src="assets/snail.png" alt="VPN Connect logo" width="30" height="30">
+        <picture class="brand-mark-wrap">
+          <source srcset="assets/snail.png" media="(prefers-reduced-motion: reduce)">
+          <img class="brand-mark" src="assets/snail-turbo.webp" alt="VPN Connect" width="34" height="34">
+        </picture>
         <span>VPN Connect</span>
         <span class="brand-tag">v1.0.13</span>
       </a>
-      <div class="header-cruise" aria-hidden="true">
-        <span class="header-cruise-snail"><img src="assets/snail.png" alt="" width="19" height="19"></span>
-      </div>
       <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navlinks">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -37,10 +48,16 @@
         <a href="faq.html" data-i18n="nav-faq">FAQ</a>
         <a href="privacy.html" aria-current="page" data-i18n="nav-privacy">Privacy</a>
         <a href="terms.html" data-i18n="nav-terms">Terms</a>
-        <span class="lang" role="group" aria-label="Language">
-          <button type="button" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" data-lang="id" aria-pressed="false">ID</button>
-        </span>
+        <div class="nav-controls">
+          <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to light mode" title="Toggle theme">
+            <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+            <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <span class="lang" role="group" aria-label="Language">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="id" aria-pressed="false">ID</button>
+          </span>
+        </div>
       </div>
     </div>
     <div class="nav-rail" aria-hidden="true">
@@ -76,7 +93,7 @@
     <ul>
       <li>Static pages on GitHub Pages: no cookies, no trackers, no analytics.</li>
       <li>Fonts load from Google Fonts; Google sees the font request.</li>
-      <li>Your language choice is stored in your browser's local storage only.</li>
+      <li>Your language and theme choices are stored in your browser's local storage only.</li>
       <li>GitHub logs page visits and release downloads under its own privacy policy.</li>
     </ul>
 
@@ -110,7 +127,7 @@
     <ul>
       <li>Halaman statis di GitHub Pages: tanpa cookie, tanpa pelacak, tanpa analitik.</li>
       <li>Font dimuat dari Google Fonts; Google melihat permintaan font itu.</li>
-      <li>Pilihan bahasa disimpan di penyimpanan lokal browser kamu saja.</li>
+      <li>Pilihan bahasa dan tema disimpan di penyimpanan lokal browser kamu saja.</li>
       <li>GitHub mencatat kunjungan halaman dan unduhan rilis di bawah kebijakan privasinya sendiri.</li>
     </ul>
 
@@ -121,12 +138,12 @@
 
 <footer class="site-footer">
   <div class="snail-track" aria-hidden="true">
-    <span class="snail-cruiser"><img src="assets/snail.png" alt="" width="26" height="26"></span>
+    <span class="snail-cruiser"><img src="assets/snail-turbo.webp" alt="" width="30" height="30"></span>
   </div>
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="./"><img class="brand-mark" src="assets/snail.png" alt="" width="30" height="30"><span>VPN Connect</span></a>
+        <a class="brand" href="./"><img class="brand-mark" src="assets/snail.png" alt="VPN Connect static logo" width="32" height="32"><span>VPN Connect</span></a>
         <p class="foot-brand-copy" data-i18n="foot-brand-p">OpenVPN SCRV1 + TOTP client for macOS, Windows, and Android. Zero telemetry, zero subscriptions.</p>
       </div>
       <div class="foot-col">
@@ -153,11 +170,12 @@
       <span class="foot-hint" data-i18n="wordband-hint">Move cursor or click through the dots</span>
     </div>
   </div>
-  <div class="wordband" data-wordmark-band data-wordmark="VPN Connect" data-font='"Bricolage Grotesque","Plus Jakarta Sans",sans-serif' data-weight="800" data-ink="#f7efe2" data-warm="#f59e0b" data-crop="0.14" aria-label="VPN Connect">
+  <div class="wordband" data-wordmark-band data-wordmark="VPN Connect" data-font='"Darker Grotesque","Geist",sans-serif' data-weight="900" data-ink="#f8f1e6" data-ink-light="#221409" data-warm="#f59e0b" data-crop="0.14" aria-label="VPN Connect">
     <canvas aria-hidden="true"></canvas>
   </div>
 </footer>
 
+<script src="assets/aos.js"></script>
 <script src="assets/ambient.js"></script>
 <script src="assets/motion.js"></script>
 <script src="assets/wordmark.js"></script>

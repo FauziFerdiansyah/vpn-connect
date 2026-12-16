@@ -1,52 +1,69 @@
 /* Kinetic UI layer:
-   - Header scroll state + animated turbo-snail gliding along the progress track
-     (while the primary header logo stays solidly anchored)
-   - Pointer-reactive 3D glass tilt + specular sheen on the single hero showcase
-   - OS auto-detection for the primary download CTA and release ledger highlight
-   - Live 60fps mini traffic bar chart inside Capabilities (mirroring the apps)
-   - Subtle magnetic pull on primary buttons and scroll-triggered reveals
-   Honors prefers-reduced-motion throughout. */
+   - AOS (Animate On Scroll) with distinct per-section animations
+   - Header scroll progress beam + Capabilities & Changelog scroll-driven vertical rails
+   - Exact platform-matching 60-second sliding traffic bar graph (smooth 60fps scroll,
+     square-root scaling, orange gradient Download above, muted Upload below, live peak)
+   - Pointer-reactive 3D glass tilt on the single hero showcase & spotlight on Download card
+   - OS auto-detection & subtle magnetic pull on primary buttons */
 (function () {
   'use strict';
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   var finePointer = window.matchMedia('(pointer: fine)');
 
-  /* ---------- 1. Header scroll progress + moving turbo-snail runner ---------- */
+  /* ---------- 1. Initialize AOS (Animate On Scroll) ---------- */
+  if (window.AOS) {
+    window.AOS.init({
+      duration: 720,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 48,
+      disable: function () { return reduced.matches; }
+    });
+  }
+
+  /* ---------- 2. Header scroll beam + scroll-driven vertical section rails ---------- */
   var nav = document.querySelector('.nav');
   var railFill = document.getElementById('nav-progress');
-  var runner = document.getElementById('nav-snail');
+  var capRail = document.getElementById('cap-progress');
+  var clRail = document.getElementById('cl-progress');
+  var capSec = document.getElementById('features');
+  var clSec = document.getElementById('changelog');
   var lastScrollY = -1, scrollTick = false;
 
-  function syncHeader() {
+  function sectionRatio(el) {
+    if (!el) return 0;
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || 800;
+    var p = (vh * 0.65 - r.top) / Math.max(1, r.height - vh * 0.2);
+    return Math.min(1, Math.max(0, p));
+  }
+
+  function syncScroll() {
     scrollTick = false;
     var y = window.scrollY || 0;
     if (y === lastScrollY) return;
     lastScrollY = y;
 
     if (nav) nav.classList.toggle('scrolled', y > 24);
-
     var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     var p = Math.min(1, Math.max(0, y / max));
     if (railFill) railFill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-    if (runner) {
-      // keep runner inside track padding (2% .. 96%)
-      var pct = 2 + p * 94;
-      runner.style.left = pct.toFixed(2) + '%';
-    }
+    if (capRail) capRail.style.transform = 'scaleY(' + sectionRatio(capSec).toFixed(4) + ')';
+    if (clRail) clRail.style.transform = 'scaleY(' + sectionRatio(clSec).toFixed(4) + ')';
   }
 
   function onScroll() {
     if (!scrollTick) {
       scrollTick = true;
-      requestAnimationFrame(syncHeader);
+      requestAnimationFrame(syncScroll);
     }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
-  syncHeader();
+  syncScroll();
 
-  /* ---------- 2. OS detection for smart primary CTA & download row ---------- */
+  /* ---------- 3. OS detection for smart primary CTA & download row ---------- */
   function detectOS() {
     var ua = (navigator.userAgent || '').toLowerCase();
     var plat = (navigator.platform || '').toLowerCase();
@@ -56,18 +73,9 @@
   }
   var os = detectOS();
   var meta = {
-    mac: {
-      href: 'https://github.com/FauziFerdiansyah/vpn-connect-mac/releases/latest',
-      key: 'cta-mac'
-    },
-    win: {
-      href: 'https://github.com/FauziFerdiansyah/vpn-connect-win/releases/latest',
-      key: 'cta-win'
-    },
-    android: {
-      href: 'https://github.com/FauziFerdiansyah/vpn-connect-android/releases/latest',
-      key: 'cta-android'
-    }
+    mac: { href: 'https://github.com/FauziFerdiansyah/vpn-connect-mac/releases/latest', key: 'cta-mac' },
+    win: { href: 'https://github.com/FauziFerdiansyah/vpn-connect-win/releases/latest', key: 'cta-win' },
+    android: { href: 'https://github.com/FauziFerdiansyah/vpn-connect-android/releases/latest', key: 'cta-android' }
   };
 
   var primaryCta = document.getElementById('primary-dl');
@@ -81,7 +89,17 @@
     row.classList.toggle('is-current', row.getAttribute('data-os') === os);
   });
 
-  /* ---------- 3. 3D glass tilt + specular sweep on the single showcase ---------- */
+  /* ---------- 4. Cursor spotlight on Download glass card ---------- */
+  var dlCard = document.querySelector('.dl-glass');
+  if (dlCard && finePointer.matches && !reduced.matches) {
+    dlCard.addEventListener('pointermove', function (e) {
+      var r = dlCard.getBoundingClientRect();
+      dlCard.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
+      dlCard.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+    });
+  }
+
+  /* ---------- 5. 3D glass tilt + specular sweep on the single hero showcase ---------- */
   var stage = document.getElementById('hero-stage');
   var frame = stage && stage.querySelector('.device-frame');
   var sheen = stage && stage.querySelector('.device-sheen');
@@ -98,7 +116,7 @@
         'perspective(1100px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateZ(0)';
       if (sheen) {
         sheen.style.background =
-          'radial-gradient(360px circle at ' + sx.toFixed(1) + '% ' + sy.toFixed(1) + '%, rgba(255,232,186,0.22), transparent 62%)';
+          'radial-gradient(360px circle at ' + sx.toFixed(1) + '% ' + sy.toFixed(1) + '%, rgba(255,232,186,0.25), transparent 62%)';
       }
       if (Math.abs(trx - rx) > 0.02 || Math.abs(try_ - ry) > 0.02) {
         tiltRaf = requestAnimationFrame(tickTilt);
@@ -109,8 +127,8 @@
       var b = stage.getBoundingClientRect();
       var nx = (e.clientX - b.left) / Math.max(1, b.width);
       var ny = (e.clientY - b.top) / Math.max(1, b.height);
-      try_ = (nx - 0.5) * 11;
-      trx = (0.5 - ny) * 9;
+      try_ = (nx - 0.5) * 12;
+      trx = (0.5 - ny) * 10;
       tsx = nx * 100;
       tsy = ny * 100;
       if (!tiltRaf) tiltRaf = requestAnimationFrame(tickTilt);
@@ -121,7 +139,7 @@
     });
   }
 
-  /* ---------- 4. Subtle magnetic pull on primary buttons ---------- */
+  /* ---------- 6. Subtle magnetic pull on primary buttons ---------- */
   if (finePointer.matches && !reduced.matches) {
     document.querySelectorAll('.magnetic').forEach(function (el) {
       el.addEventListener('pointermove', function (e) {
@@ -136,67 +154,127 @@
     });
   }
 
-  /* ---------- 5. Live mini traffic bar graph (mirrors the apps) ---------- */
+  /* ---------- 7. Exact platform-matching 60s continuous traffic bar graph ---------- */
   var graph = document.getElementById('mini-traffic');
   if (graph) {
     var gctx = graph.getContext('2d');
-    var bars = 46;
-    var down = new Float32Array(bars);
-    var up = new Float32Array(bars);
-    for (var i = 0; i < bars; i++) {
-      down[i] = 0.16 + Math.sin(i * 0.36) * 0.14 + Math.random() * 0.32;
-      up[i] = 0.08 + Math.cos(i * 0.28) * 0.06 + Math.random() * 0.14;
+    var SAMPLE_COUNT = 64;
+    var STEP_MS = 1000; // 1 bar per second, scrolling smoothly pixel-by-pixel at 60fps
+    var down = new Float32Array(SAMPLE_COUNT);
+    var up = new Float32Array(SAMPLE_COUNT);
+
+    // Seed with realistic traffic profile + a signature tall peak like mac-connected.png
+    for (var i = 0; i < SAMPLE_COUNT; i++) {
+      var wave = 0.08 + Math.max(0, Math.sin(i * 0.24) * 0.14 + Math.cos(i * 0.13) * 0.09);
+      down[i] = wave + Math.random() * 0.12;
+      up[i] = 0.015 + wave * 0.18 + Math.random() * 0.03;
     }
-    var gVisible = false, gRaf = 0, lastStep = 0;
-    var downReadout = document.getElementById('mt-down');
-    var upReadout = document.getElementById('mt-up');
+    down[34] = 0.96;
+    up[34] = 0.28;
+
+    var lastTick = performance.now();
+    var gVisible = false, gRaf = 0;
+    var downValEl = document.getElementById('mt-down');
+    var upValEl = document.getElementById('mt-up');
+    var peakValEl = document.getElementById('mt-peak');
+
+    function formatRate(kb) {
+      if (kb >= 1000) return { v: (kb / 1024).toFixed(1), u: 'MB/s' };
+      return { v: kb >= 100 ? Math.round(kb) : kb.toFixed(1), u: 'KB/s' };
+    }
+
+    function pushSample() {
+      for (var k = 0; k < SAMPLE_COUNT - 1; k++) {
+        down[k] = down[k + 1];
+        up[k] = up[k + 1];
+      }
+      var spike = Math.random() > 0.92 ? (0.55 + Math.random() * 0.40) : 0;
+      var prev = down[SAMPLE_COUNT - 2];
+      var nextDown = Math.min(0.98, Math.max(0.03, prev * 0.55 + (0.08 + Math.random() * 0.24) * 0.45 + spike));
+      var nextUp = Math.min(0.45, Math.max(0.01, nextDown * (0.14 + Math.random() * 0.14)));
+      down[SAMPLE_COUNT - 1] = nextDown;
+      up[SAMPLE_COUNT - 1] = nextUp;
+
+      var dKb = nextDown * 1200;
+      var uKb = nextUp * 420;
+      var maxPeak = 0;
+      for (var m = 0; m < SAMPLE_COUNT; m++) {
+        if (down[m] > maxPeak) maxPeak = down[m];
+      }
+      var df = formatRate(dKb), uf = formatRate(uKb), pf = formatRate(maxPeak * 5200);
+      if (downValEl) downValEl.innerHTML = '<b>' + df.v + '</b><small>' + df.u + '</small>';
+      if (upValEl) upValEl.innerHTML = '<b>' + uf.v + '</b><small>' + uf.u + '</small>';
+      if (peakValEl) peakValEl.textContent = pf.v + ' ' + pf.u;
+    }
 
     function drawTraffic(now) {
       gRaf = 0;
       if (!gVisible || !gctx) return;
 
-      if (!reduced.matches && now - lastStep > 420) {
-        lastStep = now;
-        for (var k = 0; k < bars - 1; k++) { down[k] = down[k + 1]; up[k] = up[k + 1]; }
-        var burst = Math.random() > 0.84 ? 0.45 : 0;
-        down[bars - 1] = Math.min(0.95, 0.15 + Math.random() * 0.45 + burst);
-        up[bars - 1] = Math.min(0.7, 0.07 + Math.random() * 0.2 + burst * 0.3);
-        if (downReadout) downReadout.textContent = Math.round(down[bars - 1] * 380) + ' KB/s';
-        if (upReadout) upReadout.textContent = Math.round(up[bars - 1] * 95) + ' KB/s';
+      var elapsed = now - lastTick;
+      if (!reduced.matches && elapsed >= STEP_MS) {
+        var steps = Math.min(3, Math.floor(elapsed / STEP_MS));
+        for (var s = 0; s < steps; s++) pushSample();
+        lastTick += steps * STEP_MS;
+        elapsed = now - lastTick;
       }
+      var frac = reduced.matches ? 0 : Math.min(1, elapsed / STEP_MS);
 
       var rect = graph.getBoundingClientRect();
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var w = Math.max(120, Math.round(rect.width));
-      var h = Math.max(48, Math.round(rect.height));
+      var w = Math.max(160, Math.round(rect.width));
+      var h = Math.max(64, Math.round(rect.height));
       if (graph.width !== Math.round(w * dpr) || graph.height !== Math.round(h * dpr)) {
         graph.width = Math.round(w * dpr);
         graph.height = Math.round(h * dpr);
       }
 
+      var light = document.documentElement.getAttribute('data-theme') === 'light';
       gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       gctx.clearRect(0, 0, w, h);
 
-      var mid = Math.round(h * 0.64);
-      gctx.fillStyle = 'rgba(255, 232, 195, 0.12)';
+      var visibleBars = 60;
+      var slot = w / visibleBars;
+      var bw = Math.max(2.2, slot * 0.56);
+      var mid = Math.round(h * 0.68);
+      var maxUpH = mid - 5;
+      var maxDnH = h - mid - 5;
+
+      // Subtle center baseline matching the real app
+      gctx.fillStyle = light ? 'rgba(110, 60, 18, 0.16)' : 'rgba(255, 232, 195, 0.16)';
       gctx.fillRect(0, mid, w, 1);
 
-      var slot = w / bars;
-      var bw = Math.max(2, slot * 0.56);
-      for (var j = 0; j < bars; j++) {
-        var edgeFade = Math.min(1, j / 6, (bars - 1 - j) / 4);
-        var x = j * slot + (slot - bw) * 0.5;
-        var dh = Math.max(2, Math.sqrt(down[j]) * (mid - 6));
-        var uh = Math.max(1.5, Math.sqrt(up[j]) * (h - mid - 6));
+      // Warm orange vertical gradient for download bars (identical to Mac/Win/Android)
+      var dlGrad = gctx.createLinearGradient(0, 4, 0, mid);
+      if (light) {
+        dlGrad.addColorStop(0, '#f59e0b');
+        dlGrad.addColorStop(1, '#d97706');
+      } else {
+        dlGrad.addColorStop(0, '#fbbf24');
+        dlGrad.addColorStop(0.55, '#f97316');
+        dlGrad.addColorStop(1, '#ea580c');
+      }
+      var ulFill = light ? 'rgba(120, 74, 38, 0.42)' : 'rgba(235, 220, 200, 0.42)';
 
-        gctx.fillStyle = 'rgba(245, 158, 11, ' + (0.28 + 0.68 * edgeFade).toFixed(2) + ')';
+      // Draw bars sliding continuously to the left by frac * slot
+      for (var j = 0; j < SAMPLE_COUNT; j++) {
+        var idx = j - (SAMPLE_COUNT - visibleBars - 1);
+        var x = (idx - frac) * slot + (slot - bw) * 0.5;
+        if (x + bw < -2 || x > w + 2) continue;
+
+        // Square-root scale identical to ChartMath.kt / TrafficChart
+        var dh = Math.max(2, Math.sqrt(down[j]) * maxUpH);
+        var uh = Math.max(1.5, Math.sqrt(up[j]) * maxDnH);
+        var rad = Math.min(bw * 0.5, 2.5);
+
+        gctx.fillStyle = dlGrad;
         gctx.beginPath();
-        gctx.roundRect ? gctx.roundRect(x, mid - dh - 1, bw, dh, 2) : gctx.rect(x, mid - dh - 1, bw, dh);
+        gctx.roundRect ? gctx.roundRect(x, mid - dh - 1, bw, dh, [rad, rad, 0, 0]) : gctx.rect(x, mid - dh - 1, bw, dh);
         gctx.fill();
 
-        gctx.fillStyle = 'rgba(245, 232, 213, ' + (0.14 + 0.34 * edgeFade).toFixed(2) + ')';
+        gctx.fillStyle = ulFill;
         gctx.beginPath();
-        gctx.roundRect ? gctx.roundRect(x, mid + 2, bw, uh, 2) : gctx.rect(x, mid + 2, bw, uh);
+        gctx.roundRect ? gctx.roundRect(x, mid + 2, bw, uh, [0, 0, rad, rad]) : gctx.rect(x, mid + 2, bw, uh);
         gctx.fill();
       }
 
@@ -206,27 +284,14 @@
     if (window.IntersectionObserver) {
       new IntersectionObserver(function (entries) {
         gVisible = !!(entries[0] && entries[0].isIntersecting);
-        if (gVisible && !gRaf) gRaf = requestAnimationFrame(drawTraffic);
+        if (gVisible && !gRaf) {
+          lastTick = performance.now();
+          gRaf = requestAnimationFrame(drawTraffic);
+        }
       }, { threshold: 0.05 }).observe(graph);
     } else {
       gVisible = true;
       drawTraffic(performance.now());
     }
-  }
-
-  /* ---------- 6. Scroll reveal choreography ---------- */
-  var reveals = document.querySelectorAll('[data-reveal]');
-  if (reveals.length && window.IntersectionObserver && !reduced.matches) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('in'); });
   }
 })();

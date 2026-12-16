@@ -1,11 +1,13 @@
-/* Site i18n (English default, Indonesian toggle) + mobile nav behavior. */
+/* Site i18n (English ALWAYS default on fresh visit, Indonesian toggle),
+   Dark / Light theme switcher with instant sync to WebGL & halftone canvas,
+   and mobile navigation. */
 (function () {
   'use strict';
 
   var T = {
     en: {
       'page-title': 'VPN Connect — OpenVPN for macOS, Windows & Android',
-      'page-description': 'VPN Connect carries one OpenVPN SCRV1 + TOTP profile across macOS, Windows, and Android: rock-solid reconnects, live traffic graph, emulator relay, encrypted .vpnc backups, and verified in-app updates.',
+      'page-description': 'VPN Connect carries one OpenVPN SCRV1 + TOTP profile across macOS, Windows, and Android: sleep-safe reconnects, live traffic graph, emulator relay, encrypted .vpnc backups, and verified in-app updates.',
       'nav-platforms': 'Download',
       'nav-features': 'Capabilities',
       'nav-changelog': 'Changelog',
@@ -42,7 +44,6 @@
       'dl-dmg': 'Download .dmg',
       'dl-exe': 'Download .exe',
       'dl-apk': 'Download .apk',
-      'dl-detected': 'Detected OS',
 
       'feat-kicker': 'Capabilities',
       'feat-title': 'Engineered for the messy parts of daily VPN use.',
@@ -52,7 +53,10 @@
       'f1-p': 'Network fingerprint monitoring detects interface or IP changes, waits politely while offline, and restarts OpenVPN with exponential backoff so sessions do not die silently.',
       'f2-t': 'Live traffic graph at 1 bar per second',
       'f2-p': 'Download above the baseline, upload below, using the exact same square-root scaling across macOS, Windows, and Android. Confirm traffic is flowing at a glance.',
-      'mt-label': 'Tunnel throughput',
+      'atc-dl': 'Download',
+      'atc-ul': 'Upload',
+      'atc-60s': 'Last 60 seconds',
+      'atc-peak-label': 'peak',
       'f3-t': 'Encrypted .vpnc backups across every OS',
       'f3-p': 'Moving to a new laptop or phone takes one file. Export your server, profile, account, TOTP seed, and preferences locked with your own passphrase and import it on any platform.',
       'f4-t': 'Emulator relay on desktop, app exclusions on Android',
@@ -131,7 +135,6 @@
       'dl-dmg': 'Unduh .dmg',
       'dl-exe': 'Unduh .exe',
       'dl-apk': 'Unduh .apk',
-      'dl-detected': 'OS terdeteksi',
 
       'feat-kicker': 'Kemampuan',
       'feat-title': 'Dirancang untuk bagian rumit pemakaian VPN harian.',
@@ -141,7 +144,10 @@
       'f1-p': 'Pemantau sidik jaringan mendeteksi perubahan adaptor atau IP, menunggu sopan saat offline, dan memulai ulang OpenVPN dengan backoff agar sesi tidak mati diam-diam.',
       'f2-t': 'Grafik lalu lintas langsung 1 bar per detik',
       'f2-p': 'Unduhan di atas garis tengah, unggahan di bawahnya, dengan skala akar kuadrat yang persis sama di macOS, Windows, dan Android. Pastikan trafik mengalir dalam sekilas.',
-      'mt-label': 'Trafik tunnel',
+      'atc-dl': 'Unduh',
+      'atc-ul': 'Unggah',
+      'atc-60s': '60 detik terakhir',
+      'atc-peak-label': 'puncak',
       'f3-t': 'Cadangan .vpnc terenkripsi lintas OS',
       'f3-p': 'Pindah laptop atau HP cukup satu berkas. Ekspor server, profil, akun, seed TOTP, dan preferensi terkunci kata sandi pilihanmu lalu impor di platform mana saja.',
       'f4-t': 'Relay emulator di desktop, pengecualian app di Android',
@@ -183,17 +189,22 @@
     }
   };
 
+  /* ---------- Language: always start clean in English unless user explicitly picked ID ---------- */
   var lang = 'en';
-  try { lang = localStorage.getItem('vc-lang') || 'en'; } catch (e) {}
-  if (lang !== 'en' && lang !== 'id') lang = 'en';
+  try {
+    var savedLang = localStorage.getItem('vc-lang-v2');
+    if (savedLang === 'id' || savedLang === 'en') lang = savedLang;
+  } catch (e) {}
 
   window.siteLang = function () { return lang; };
 
-  function apply(l) {
-    lang = l;
-    try { localStorage.setItem('vc-lang', l); } catch (e) {}
-    document.documentElement.lang = l === 'id' ? 'id' : 'en';
-    var dict = T[l];
+  function applyLang(l, persist) {
+    lang = l === 'id' ? 'id' : 'en';
+    if (persist) {
+      try { localStorage.setItem('vc-lang-v2', lang); } catch (e) {}
+    }
+    document.documentElement.lang = lang;
+    var dict = T[lang];
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var k = el.getAttribute('data-i18n');
       if (dict[k]) el.textContent = dict[k];
@@ -203,7 +214,7 @@
       if (dict[k]) el.innerHTML = dict[k];
     });
     document.querySelectorAll('.lang button').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false');
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
     });
     if (document.body.getAttribute('data-page') === 'home') {
       if (dict['page-title']) document.title = dict['page-title'];
@@ -217,9 +228,32 @@
   }
 
   document.querySelectorAll('.lang button').forEach(function (b) {
-    b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); });
+    b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang'), true); });
   });
 
+  /* ---------- Theme: Dark / Light toggle synced across CSS, WebGL & halftone canvas ---------- */
+  var theme = document.documentElement.getAttribute('data-theme') || 'dark';
+  function applyTheme(t, persist) {
+    theme = t === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    if (persist) {
+      try { localStorage.setItem('vc-theme', theme); } catch (e) {}
+    }
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#fdf8f0' : '#0c0704');
+    var btn = document.getElementById('theme-toggle');
+    if (btn) btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+    window.dispatchEvent(new CustomEvent('vc-theme', { detail: { theme: theme } }));
+  }
+
+  var themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      applyTheme(theme === 'dark' ? 'light' : 'dark', true);
+    });
+  }
+
+  /* ---------- Mobile drawer ---------- */
   var burger = document.getElementById('burger');
   var links = document.getElementById('navlinks');
   if (burger && links) {
@@ -235,5 +269,16 @@
     });
   }
 
-  apply(lang);
+  applyTheme(theme, false);
+  // Only rewrite DOM if user explicitly chose Indonesian; English HTML is already native
+  if (lang === 'id') {
+    applyLang('id', false);
+  } else {
+    // Still sync dynamic primary CTA label for detected OS
+    var prim = document.querySelector('[data-primary-label]');
+    if (prim && T.en[prim.getAttribute('data-i18n')]) prim.textContent = T.en[prim.getAttribute('data-i18n')];
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === 'en' ? 'true' : 'false');
+    });
+  }
 })();

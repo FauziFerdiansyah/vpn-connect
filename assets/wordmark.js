@@ -40,9 +40,10 @@
     if (!ctx) return;
 
     var word = root.getAttribute('data-wordmark') || 'VPN Connect';
-    var fontFamily = root.getAttribute('data-font') || '"Bricolage Grotesque", "Plus Jakarta Sans", sans-serif';
-    var weight = Number(root.getAttribute('data-weight')) || 800;
-    var inkColor = root.getAttribute('data-ink') || '#f7efe2';
+    var fontFamily = root.getAttribute('data-font') || '"Darker Grotesque", "Geist", sans-serif';
+    var weight = Number(root.getAttribute('data-weight')) || 900;
+    var darkInk = root.getAttribute('data-ink') || '#f7efe2';
+    var lightInk = root.getAttribute('data-ink-light') || '#23150a';
     var warmColor = root.getAttribute('data-warm') || '#f59e0b';
     var baseGap = Number(root.getAttribute('data-gap')) || 6;
     var num = function (name, fb) {
@@ -53,8 +54,15 @@
     var pushRadius = Number(root.getAttribute('data-radius')) || 105;
 
     var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var inkColor = document.documentElement.getAttribute('data-theme') === 'light' ? lightInk : darkInk;
     var ink = hex(inkColor) || [247, 239, 226];
     var warm = hex(warmColor) || [245, 158, 11];
+    function syncInk() {
+      inkColor = document.documentElement.getAttribute('data-theme') === 'light' ? lightInk : darkInk;
+      ink = hex(inkColor) || [247, 239, 226];
+      wake();
+    }
+    window.addEventListener('vc-theme', syncInk);
     var w = 0, h = 0, dpr = 1, px = -1e5, py = -1e5, raf = 0, visible = false, awake = true;
     var ring = { x: 0, y: 0, t: -1 };
     var dots = new Float32Array(0), count = 0;
