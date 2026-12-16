@@ -3,13 +3,13 @@
    Layered over the real-time WebGL moving ambient gradient (#ambient-canvas). */
 :root,
 [data-theme="dark"] {
-  --bg: #0c0704;
-  --surface: rgba(20, 12, 6, 0.56);
-  --surface-card: rgba(22, 13, 6, 0.66);
-  --surface-strong: rgba(16, 10, 5, 0.86);
+  --bg: #080503;
+  --surface: rgba(18, 11, 6, 0.78);
+  --surface-card: rgba(16, 10, 5, 0.84);
+  --surface-strong: rgba(14, 8, 4, 0.94);
   --surface-hover: rgba(255, 228, 184, 0.065);
-  --nav-bg: rgba(18, 10, 5, 0.58);
-  --nav-bg-scrolled: rgba(14, 8, 4, 0.84);
+  --nav-bg: rgba(15, 9, 4, 0.74);
+  --nav-bg-scrolled: rgba(12, 7, 3, 0.90);
   --ink: #faf3ea;
   --ink-dim: #ddd0be;
   --ink-faint: #a8957e;
@@ -17,12 +17,12 @@
   --accent-bright: #fbbf24;
   --accent-coral: #f06d44;
   --btn-ink: #1b0e02;
-  --edge: rgba(255, 224, 178, 0.15);
-  --edge-strong: rgba(255, 230, 190, 0.28);
-  --veil: linear-gradient(180deg, rgba(10, 5, 3, 0.26) 0%, rgba(10, 5, 3, 0.34) 55%, rgba(8, 4, 2, 0.64) 100%);
-  --footer-bg: linear-gradient(180deg, rgba(16, 9, 4, 0.58) 0%, rgba(10, 6, 3, 0.92) 58%, #080402 100%);
-  --shadow-lg: 0 32px 84px rgba(0, 0, 0, 0.58);
-  --shadow-md: 0 14px 38px rgba(0, 0, 0, 0.36);
+  --edge: rgba(255, 224, 178, 0.14);
+  --edge-strong: rgba(255, 230, 190, 0.26);
+  --veil: linear-gradient(180deg, rgba(8, 5, 3, 0.16) 0%, rgba(8, 5, 3, 0.22) 55%, rgba(8, 4, 2, 0.56) 100%);
+  --footer-bg: linear-gradient(180deg, rgba(12, 7, 3, 0.76) 0%, rgba(9, 5, 2, 0.96) 58%, #070402 100%);
+  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.54);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.34);
   --code-bg: rgba(255, 226, 180, 0.09);
   --max: 1180px;
   --font-display: "Darker Grotesque", "Geist", system-ui, sans-serif;
@@ -32,12 +32,12 @@
 
 [data-theme="light"] {
   --bg: #fdf8f0;
-  --surface: rgba(255, 250, 242, 0.62);
-  --surface-card: rgba(255, 251, 245, 0.76);
-  --surface-strong: rgba(255, 248, 238, 0.92);
+  --surface: rgba(255, 250, 242, 0.80);
+  --surface-card: rgba(255, 251, 245, 0.88);
+  --surface-strong: rgba(255, 249, 240, 0.96);
   --surface-hover: rgba(180, 88, 12, 0.06);
-  --nav-bg: rgba(255, 250, 242, 0.68);
-  --nav-bg-scrolled: rgba(255, 249, 240, 0.90);
+  --nav-bg: rgba(255, 250, 242, 0.80);
+  --nav-bg-scrolled: rgba(255, 249, 240, 0.94);
   --ink: #221409;
   --ink-dim: #5d4632;
   --ink-faint: #846a52;
@@ -82,6 +82,8 @@ body {
   z-index: -2;
   pointer-events: none;
   display: block;
+  contain: strict;
+  transform: translateZ(0);
 }
 .ambient-veil {
   position: fixed;
@@ -140,8 +142,8 @@ code {
   border-radius: 18px;
   border: 1px solid var(--edge);
   background: var(--nav-bg);
-  backdrop-filter: blur(22px) saturate(1.35);
-  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
@@ -378,8 +380,6 @@ code {
   background: var(--surface);
   color: var(--ink);
   border-color: var(--edge-strong);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 .btn-secondary:hover {
   color: var(--ink);
@@ -449,13 +449,10 @@ code {
   width: min(336px, 100%);
   padding: 10px;
   border-radius: 30px;
-  background: linear-gradient(155deg, rgba(255, 240, 212, 0.24), rgba(255, 236, 200, 0.06) 48%, rgba(245, 158, 11, 0.18));
+  background: linear-gradient(155deg, rgba(255, 240, 212, 0.22), rgba(20, 12, 6, 0.72) 48%, rgba(245, 158, 11, 0.18));
   border: 1px solid var(--edge-strong);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
   box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 250, 238, 0.35);
   transform-style: preserve-3d;
-  will-change: transform;
 }
 .device-sheen {
   position: absolute;
@@ -485,8 +482,6 @@ code {
   border-radius: 14px;
   background: var(--surface-strong);
   border: 1px solid var(--edge-strong);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   box-shadow: var(--shadow-md);
   white-space: nowrap;
 }
@@ -533,9 +528,7 @@ code {
   border-radius: 26px;
   border: 1px solid var(--edge-strong);
   background: var(--surface-card);
-  backdrop-filter: blur(22px) saturate(1.25);
-  -webkit-backdrop-filter: blur(22px) saturate(1.25);
-  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   overflow: hidden;
 }
 .dl-glass::before {
@@ -634,8 +627,6 @@ code {
   border-radius: 14px;
   border: 1px solid var(--edge);
   background: var(--surface-card);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--ink-dim);
@@ -708,9 +699,7 @@ code {
   border-radius: 20px;
   border: 1px solid var(--edge-strong);
   background: var(--surface-card);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 .atc-tiles {
   display: grid;
@@ -794,10 +783,8 @@ code {
   border-radius: 26px;
   border: 1px solid var(--edge-strong);
   background: var(--surface-card);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
   padding: 40px 42px;
-  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 .cl-tabs {
   display: inline-flex;
@@ -923,8 +910,6 @@ code {
   border-radius: 16px;
   border: 1px solid var(--edge);
   background: var(--surface-card);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 .faq-item[open] {
@@ -1227,27 +1212,26 @@ html[lang="id"] [lang-block="id"] { display: block; }
   [data-aos] { filter: none !important; opacity: 1 !important; transform: none !important; }
 }
 
-/* ---------- Smooth optical blur-dissolve on Hero & AOS (never snaps or blinks) ---------- */
+/* ---------- Smooth lightweight optical blur-dissolve on Hero & AOS (120fps scroll) ---------- */
 @keyframes heroFocusIn {
-  0% { opacity: 0; filter: blur(10px); transform: translateY(14px); }
+  0% { opacity: 0; filter: blur(6px); transform: translateY(12px); }
   100% { opacity: 1; filter: blur(0px); transform: translateY(0); }
 }
 .hero-copy {
-  animation: heroFocusIn 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: heroFocusIn 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .hero-stage {
-  animation: heroFocusIn 860ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both;
+  animation: heroFocusIn 780ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
 }
 
 body [data-aos] {
-  filter: blur(10px);
-  will-change: transform, opacity, filter;
+  filter: blur(5px);
   transition-property: transform, opacity, filter !important;
-  transition-duration: 860ms !important;
+  transition-duration: 680ms !important;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 body [data-aos].aos-animate {
-  filter: blur(0px);
+  filter: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-copy, .hero-stage { animation: none; filter: none; opacity: 1; transform: none; }
