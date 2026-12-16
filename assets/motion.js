@@ -213,14 +213,19 @@
 
     function drawTraffic(now) {
       gRaf = 0;
-      if (!gVisible || !gctx) return;
+      if (!gVisible || document.hidden || !gctx) return;
 
+      // Never catch up after tab sleep/backgrounding: clamp idle gap cleanly
       var elapsed = now - lastTick;
-      if (!reduced.matches && elapsed >= STEP_MS) {
-        var steps = Math.min(3, Math.floor(elapsed / STEP_MS));
-        for (var s = 0; s < steps; s++) pushSample();
-        lastTick += steps * STEP_MS;
-        elapsed = now - lastTick;
+      if (!reduced.matches) {
+        if (elapsed > STEP_MS * 1.5 || elapsed < 0) {
+          lastTick = now;
+          elapsed = 0;
+        } else if (elapsed >= STEP_MS) {
+          pushSample();
+          lastTick += STEP_MS;
+          elapsed = Math.max(0, now - lastTick);
+        }
       }
       var frac = reduced.matches ? 0 : Math.min(1, elapsed / STEP_MS);
 
@@ -284,6 +289,13 @@
 
       if (!reduced.matches) gRaf = requestAnimationFrame(drawTraffic);
     }
+
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && gVisible && !gRaf) {
+        lastTick = performance.now();
+        gRaf = requestAnimationFrame(drawTraffic);
+      }
+    });
 
     if (window.IntersectionObserver) {
       new IntersectionObserver(function (entries) {
