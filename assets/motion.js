@@ -26,21 +26,21 @@
     }
   }
 
-  /* ---------- 2. Header scroll beam + scroll-driven vertical section rails ---------- */
+  /* ---------- 2. Header scroll beam + scroll-driven vertical section rails (zero reflow on scroll) ---------- */
   var nav = document.querySelector('.nav');
   var railFill = document.getElementById('nav-progress');
   var capRail = document.getElementById('cap-progress');
   var clRail = document.getElementById('cl-progress');
   var capSec = document.getElementById('features');
   var clSec = document.getElementById('changelog');
-  var lastScrollY = -1, scrollTick = false;
+  var lastScrollY = -1, scrollTick = false, isScrolled = false;
+  var docMax = 1, vh = 800, capTop = 0, capH = 1, clTop = 0, clH = 1;
 
-  function sectionRatio(el) {
-    if (!el) return 0;
-    var r = el.getBoundingClientRect();
-    var vh = window.innerHeight || 800;
-    var p = (vh * 0.65 - r.top) / Math.max(1, r.height - vh * 0.2);
-    return Math.min(1, Math.max(0, p));
+  function cacheLayout() {
+    vh = window.innerHeight || 800;
+    docMax = Math.max(1, document.documentElement.scrollHeight - vh);
+    if (capSec) { capTop = capSec.offsetTop; capH = Math.max(1, capSec.offsetHeight); }
+    if (clSec) { clTop = clSec.offsetTop; clH = Math.max(1, clSec.offsetHeight); }
   }
 
   function syncScroll() {
@@ -49,12 +49,21 @@
     if (y === lastScrollY) return;
     lastScrollY = y;
 
-    if (nav) nav.classList.toggle('scrolled', y > 24);
-    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    var p = Math.min(1, Math.max(0, y / max));
+    var wantScrolled = y > 24;
+    if (nav && wantScrolled !== isScrolled) {
+      isScrolled = wantScrolled;
+      nav.classList.toggle('scrolled', wantScrolled);
+    }
+    var p = Math.min(1, Math.max(0, y / docMax));
     if (railFill) railFill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-    if (capRail) capRail.style.transform = 'scaleY(' + sectionRatio(capSec).toFixed(4) + ')';
-    if (clRail) clRail.style.transform = 'scaleY(' + sectionRatio(clSec).toFixed(4) + ')';
+    if (capRail) {
+      var cp = Math.min(1, Math.max(0, (y + vh * 0.65 - capTop) / Math.max(1, capH - vh * 0.2)));
+      capRail.style.transform = 'scaleY(' + cp.toFixed(4) + ')';
+    }
+    if (clRail) {
+      var lp = Math.min(1, Math.max(0, (y + vh * 0.65 - clTop) / Math.max(1, clH - vh * 0.2)));
+      clRail.style.transform = 'scaleY(' + lp.toFixed(4) + ')';
+    }
   }
 
   function onScroll() {
@@ -64,7 +73,9 @@
     }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
+  window.addEventListener('resize', function () { cacheLayout(); onScroll(); }, { passive: true });
+  window.addEventListener('load', function () { cacheLayout(); syncScroll(); });
+  cacheLayout();
   syncScroll();
 
   /* ---------- 3. OS detection for smart primary CTA & download row ---------- */
