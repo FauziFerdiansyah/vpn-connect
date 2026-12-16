@@ -18,9 +18,9 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
-  margin: 0;
+  margin: 0; overflow-x: clip;
   font-family: var(--font);
   color: var(--ink);
   background:
@@ -83,6 +83,7 @@ img { max-width: 100%; }
   color: var(--accent-strong);
   border: 1px solid var(--edge); border-radius: 999px; padding: 7px 15px;
   background: var(--glass-bottom);
+  max-width: 100%;
 }
 .hero-kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 .hero h1 {
