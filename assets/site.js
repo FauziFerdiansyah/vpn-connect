@@ -65,6 +65,8 @@
       'f5-p': 'Reads latest.json directly from GitHub releases, asks you to confirm before downloading, checks the SHA-256 hash (plus signature on macOS), and pops up what changed after install.',
       'f6-t': 'One-click "Restore internet" after a bad drop',
       'f6-p': 'If a dropped tunnel ever leaves stale routes or dead DNS behind, Settings > Network cleans leftover processes, removes VPN routes, renews DHCP adapters, and verifies connectivity.',
+      'f7-t': 'Connects without typing an OTP, ever',
+      'f7-p': 'The app computes the 6-digit TOTP itself from your stored seed and answers OpenVPN\'s challenge over the local management socket. One switch and you are in; no authenticator app, no clipboard, no code to mistype.',
 
       'cl-kicker': 'Changelog',
       'cl-title': 'Every release, per platform.',
@@ -156,6 +158,8 @@
       'f5-p': 'Membaca latest.json langsung dari rilis GitHub, meminta konfirmasi sebelum mengunduh, mengecek hash SHA-256 (plus tanda tangan di macOS), lalu menampilkan popup catatan perubahan.',
       'f6-t': 'Tombol "Pulihkan koneksi" sekali klik',
       'f6-p': 'Jika putusnya tunnel meninggalkan rute nyangkut atau DNS macet, Pengaturan > Jaringan menghentikan proses tertinggal, menghapus rute VPN, memperbarui DHCP, dan mengecek internet.',
+      'f7-t': 'Konek tanpa pernah ketik kode OTP',
+      'f7-p': 'App menghitung sendiri TOTP 6 digit dari seed yang tersimpan, lalu menjawab tantangan OpenVPN lewat management socket lokal. Geser satu switch langsung masuk; tanpa aplikasi authenticator, tanpa clipboard, tanpa salah ketik kode.',
 
       'cl-kicker': 'Catatan perubahan',
       'cl-title': 'Setiap rilis, per platform.',

@@ -68,6 +68,7 @@
       "description": "Free, open-source native OpenVPN SCRV1 + TOTP client with sleep-safe reconnects, live 60-second traffic graph, emulator HTTP relay, encrypted .vpnc backups, Android split tunneling, and verified in-app updates.",
       "featureList": [
         "OpenVPN SCRV1 username, password, and TOTP over local management socket",
+        "Connects without manually typing an OTP; the app computes TOTP itself",
         "Automatic reconnect across sleep, wake, and Wi-Fi switches",
         "Real-time 60-second download and upload traffic bar graph",
         "Cross-platform AES-256 encrypted .vpnc profile backups",
@@ -386,6 +387,15 @@
             <span class="cap-tag">route-cleanup · DHCP-renew · DNS-flush</span>
           </div>
         </article>
+
+        <article class="cap-item" data-aos="zoom-in-up" data-aos-delay="160">
+          <span class="cap-num">07</span>
+          <div class="cap-body">
+            <h3 data-i18n="f7-t">Connects without typing an OTP, ever</h3>
+            <p data-i18n="f7-p">The app computes the 6-digit TOTP itself from your stored seed and answers OpenVPN's challenge over the local management socket. One switch and you are in; no authenticator app, no clipboard, no code to mistype.</p>
+            <span class="cap-tag">SCRV1 · RFC 6238 TOTP · management socket</span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -528,7 +538,7 @@
 <script src="assets/motion.js?v=3738908d"></script>
 <script src="assets/wordmark.js?v=f0b974c3"></script>
 <script src="assets/changelog-data.js?v=43c83295"></script>
-<script src="assets/site.js?v=ef9add8a"></script>
+<script src="assets/site.js?v=003ac0b5"></script>
 <script>
   renderChangelog('mac');
   var clHost = document.getElementById('cl-list');
