@@ -52,9 +52,9 @@ function renderChangelog(platform) {
   var html = '';
   data.entries.forEach(function (e) {
     var lines = lang === 'id' ? e.id : e.en;
-    html += '<div class="cl-rel"><h3><span class="v">v' + e.v + '</span><a href="' + data.repo + '/tag/v' + e.v + '" rel="noopener">' + (lang === 'id' ? 'rilis' : 'release') + '</a></h3><ul>';
+    html += '<article class="cl-entry"><div class="cl-top"><span class="cl-ver">v' + e.v + '</span><a class="cl-link" href="' + data.repo + '/tag/v' + e.v + '" rel="noopener">' + (lang === 'id' ? 'lihat rilis' : 'view release') + ' ↗</a></div><ul>';
     lines.forEach(function (l) { html += '<li>' + l + '</li>'; });
-    html += '</ul></div>';
+    html += '</ul></article>';
   });
   host.innerHTML = html;
 }

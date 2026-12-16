@@ -4,156 +4,226 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FAQ — VPN Connect</title>
-<meta name="description" content="VPN Connect FAQ: emulator coverage, UDP vs TCP, stuck updates, restoring the internet after a drop, encrypted backups, and where your credentials live.">
+<meta name="description" content="VPN Connect FAQ: emulator HTTP relay, UDP vs TCP, credentials storage, restoring the internet after a drop, encrypted .vpnc backups, and in-app updates.">
 <link rel="canonical" href="https://fauzi.is-a.dev/vpn-connect/faq.html">
+<meta name="theme-color" content="#0c0704">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the VPN cover an Android emulator on my PC or Mac?",
+      "acceptedAnswer": { "@type": "Answer", "text": "NAT emulators already route through the host VPN. For bridged or Hyper-V emulators, enable Settings > Network > Share the VPN with emulators on Mac or Windows and set the emulator HTTP proxy to the shown host address on port 8866." }
+    },
+    {
+      "@type": "Question",
+      "name": "UDP or TCP, which should I pick?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Match your .ovpn profile and server. UDP is usually faster and is OpenVPN's default; TCP gets through networks that block or throttle UDP. Picking a profile fills server, port, and protocol automatically." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do my password and TOTP seed live?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Only on your device in OS-protected storage, handed to OpenVPN over its local management socket and never written to a file, a log, or sent anywhere." }
+    }
+  ]
+}
+</script>
 <link rel="icon" type="image/png" href="assets/snail.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body data-page="faq">
 
-<nav class="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="./"><img src="assets/snail.png" alt=""><span>VPN Connect</span></a>
-    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-    <div class="nav-links" id="navlinks">
-      <a href="./#platforms" data-i18n="nav-platforms">Download</a>
-      <a href="./#changelog" data-i18n="nav-changelog">Changelog</a>
-      <a href="faq.html" data-i18n="nav-faq">FAQ</a>
-      <a href="https://github.com/FauziFerdiansyah/vpn-connect" rel="noopener">GitHub</a>
-      <span class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="id" aria-pressed="false">ID</button>
-      </span>
+<canvas id="ambient-canvas" aria-hidden="true"></canvas>
+<div class="ambient-veil" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Primary">
+  <div class="nav-shell">
+    <div class="nav-in">
+      <a class="brand" href="./">
+        <img class="brand-mark" src="assets/snail.png" alt="VPN Connect logo" width="30" height="30">
+        <span>VPN Connect</span>
+        <span class="brand-tag">v1.0.13</span>
+      </a>
+      <div class="header-cruise" aria-hidden="true">
+        <span class="header-cruise-snail"><img src="assets/snail.png" alt="" width="19" height="19"></span>
+      </div>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navlinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-links" id="navlinks">
+        <a href="./#platforms" data-i18n="nav-platforms">Download</a>
+        <a href="./#changelog" data-i18n="nav-changelog">Changelog</a>
+        <a href="faq.html" aria-current="page" data-i18n="nav-faq">FAQ</a>
+        <a href="privacy.html" data-i18n="nav-privacy">Privacy</a>
+        <a href="terms.html" data-i18n="nav-terms">Terms</a>
+        <span class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="id" aria-pressed="false">ID</button>
+        </span>
+      </div>
+    </div>
+    <div class="nav-rail" aria-hidden="true">
+      <div class="nav-rail-fill" id="nav-progress"></div>
     </div>
   </div>
 </nav>
 
 <main class="wrap doc">
   <h1>FAQ</h1>
-  <p class="updated"><span lang-block="en">Answers for the Mac, Windows, and Android apps.</span><span lang-block="id">Jawaban untuk app Mac, Windows, dan Android.</span></p>
+  <p class="updated"><span lang-block="en">Answers for the macOS, Windows, and Android apps.</span><span lang-block="id">Jawaban untuk app macOS, Windows, dan Android.</span></p>
 
-  <div lang-block="en">
-    <details class="card" open>
-      <summary>Does the VPN cover an Android emulator on my PC or Mac?</summary>
-      <div class="a">
+  <div lang-block="en" class="faq-list">
+    <details class="faq-item" open>
+      <summary><span>Does the VPN cover an Android emulator on my PC or Mac?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans">
         <p>It depends on how the emulator networks. Two cases:</p>
         <p><b>NAT through the host</b> (Android Studio emulator, LDPlayer in NAT mode): the emulator's traffic leaves through your computer anyway, so it already goes through the VPN.</p>
         <p><b>Bridged or virtual-switch</b> (MuMu, WSA, BlueStacks 5 Hyper-V, Parallels in bridged mode): the emulator sits beside your computer on the network and bypasses its routing table entirely, so no desktop VPN can see its traffic.</p>
-        <p>For that second case, open <b>Settings &gt; Network &gt; Share the VPN with emulators</b> (Mac and Windows). The app starts a small HTTP proxy, shows the address and port (8866) to enter in the emulator's proxy settings, and the emulator's traffic then goes through the host and into the tunnel. Turn it off again when you are done, since anyone on the same network can use it while it is on.</p>
-        <p>On Windows, the first time you enable it the firewall may ask for approval once.</p>
+        <p>For that second case, open <b>Settings &gt; Network &gt; Share the VPN with emulators</b> (Mac and Windows). The app starts a small HTTP proxy, shows the address and port (<code>8866</code>) to enter in the emulator's proxy settings, and the emulator's HTTP/HTTPS traffic then goes through the host and into the tunnel. Turn it off again when you are done, since anyone on the same local network can use it while it is on.</p>
+        <p>Note that an HTTP proxy forwards TCP/HTTP/HTTPS traffic, not raw UDP packets—even when your OpenVPN tunnel itself uses UDP transport. On Windows, the first time you enable it the firewall may ask for approval once.</p>
       </div>
     </details>
-    <details class="card">
-      <summary>UDP or TCP, which should I pick?</summary>
-      <div class="a">
-        <p>Match it to your profile and server. If the <code>remote</code> line in your .ovpn says <code>proto udp</code>, pick UDP; if it says tcp, pick TCP. UDP is usually faster and is the OpenVPN default; TCP survives networks that block or throttle UDP.</p>
+    <details class="faq-item">
+      <summary><span>UDP or TCP, which should I pick?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans">
+        <p>Match it to your profile and server. If the <code>remote</code> line in your <code>.ovpn</code> says <code>proto udp</code>, pick UDP; if it says tcp, pick TCP. UDP is usually faster and is the OpenVPN default; TCP survives networks that block or throttle UDP.</p>
         <p>When you pick a profile file, the app reads its first <code>remote</code> line and fills the server, port, and protocol for you, so normally you never touch this.</p>
       </div>
     </details>
-    <details class="card">
-      <summary>Where do my password and TOTP seed live?</summary>
-      <div class="a"><p>On your device only, in OS-protected storage: the Keychain on macOS, DPAPI on Windows, private app storage on Android. They are handed to OpenVPN over its management socket and never written to a file, a log, or sent anywhere. They are only inside a .vpnc backup if you export one yourself, locked with your own passphrase.</p></div>
+    <details class="faq-item">
+      <summary><span>Where do my password and TOTP seed live?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans"><p>On your device only, in OS-protected storage: local encrypted store / Keychain on macOS, DPAPI on Windows, private app storage on Android. They are handed to OpenVPN over its management socket and never written to a file, a log, or sent anywhere. They are only inside a <code>.vpnc</code> backup if you export one yourself, locked with your own passphrase.</p></div>
     </details>
-    <details class="card">
-      <summary>The app sat on "Preparing" or "Disconnecting" forever (Windows).</summary>
-      <div class="a"><p>That was a real bug fixed in 1.0.10: on some PCs Windows refuses the process watch, and the connect or disconnect sequence stopped halfway. Update to the latest release. If it still happens, open Settings &gt; Log, copy the log, and send it over.</p></div>
+    <details class="faq-item">
+      <summary><span>The app sat on "Preparing" or "Disconnecting" forever (Windows).</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans"><p>That was a real bug fixed in 1.0.10: on some PCs Windows refuses the process watch, and the connect or disconnect sequence stopped halfway. Update to the latest release. If it still happens, open Settings &gt; Log, copy the log, and share it.</p></div>
     </details>
-    <details class="card">
-      <summary>The internet stopped working after I disconnected the VPN.</summary>
-      <div class="a"><p>Open Settings &gt; Network &gt; <b>Restore internet</b> ("Pulihkan koneksi"). It stops a leftover OpenVPN, removes the routes the VPN added, renews the Wi-Fi or Ethernet address where DHCP is used, and flushes the DNS cache. On desktop it asks for admin approval once. On Android it re-validates the network and tells you if it answers; if not, toggle airplane mode.</p></div>
+    <details class="faq-item">
+      <summary><span>The internet stopped working after I disconnected the VPN.</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans"><p>Open Settings &gt; Network &gt; <b>Restore internet</b> ("Pulihkan koneksi"). It stops a leftover OpenVPN, removes the routes the VPN added, renews the Wi-Fi or Ethernet address where DHCP is used, and flushes the DNS cache. On desktop it asks for admin approval once. On Android it re-validates the network and tells you if it answers; if not, toggle airplane mode.</p></div>
     </details>
-    <details class="card">
-      <summary>How do I move my setup to a new device?</summary>
-      <div class="a"><p>Settings &gt; Backup &gt; Export writes an encrypted .vpnc file locked with a passphrase you choose (8+ characters). On the new device, Settings &gt; Backup &gt; Import and enter the same passphrase. The file carries the server, port, protocol, account, TOTP seed, profile, and preferences, and the same format opens on all three platforms.</p></div>
+    <details class="faq-item">
+      <summary><span>How do I move my setup to a new device?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans"><p>Settings &gt; Backup &gt; Export writes an encrypted <code>.vpnc</code> file locked with a passphrase you choose (8+ characters). On the new device, Settings &gt; Backup &gt; Import and enter the same passphrase. The file carries the server, port, protocol, account, TOTP seed, profile, and preferences, and the same format opens on all three platforms.</p></div>
     </details>
-    <details class="card">
-      <summary>macOS says the app cannot be verified. Windows shows SmartScreen.</summary>
-      <div class="a"><p>Expected on first open: the apps are self-signed, not notarized by Apple or Microsoft. On macOS, open System Settings &gt; Privacy &amp; Security and click "Open Anyway" once. On Windows, click "More info" then "Run anyway" once. Only download from this site or the official GitHub releases.</p></div>
+    <details class="faq-item">
+      <summary><span>macOS says the app cannot be verified. Windows shows SmartScreen.</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans"><p>Expected on first open: the apps are self-signed, not notarized by Apple or Microsoft. On macOS, open System Settings &gt; Privacy &amp; Security and click "Open Anyway" once. On Windows, click "More info" then "Run anyway" once. Only download from this site or the official GitHub releases.</p></div>
     </details>
-    <details class="card">
-      <summary>How do updates work?</summary>
-      <div class="a"><p>The app checks the latest release on GitHub. When one is newer it offers to update; the first time you confirm, it downloads the asset, verifies its SHA-256 (and the app signature on macOS), installs it, and reopens with a "what changed" popup. On Windows the installer needs one UAC approval. On Android you confirm in the update popup and Android's installer takes it from there.</p></div>
+    <details class="faq-item">
+      <summary><span>How do updates work?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans"><p>The app checks the latest release on GitHub. When one is newer it offers to update; after you confirm, it downloads the asset, verifies its SHA-256 (and the app signature on macOS), installs it, and reopens with a "what changed" popup. On Windows the installer needs one UAC approval. On Android you confirm in the update popup and Android's installer takes it from there.</p></div>
     </details>
-    <details class="card">
-      <summary>Which Android version do I need? Which CPUs?</summary>
-      <div class="a"><p>Android 12 or newer, on an arm64 phone (almost every phone since 2021). The OpenVPN binary bundled in the APK is arm64-only.</p></div>
+    <details class="faq-item">
+      <summary><span>Which Android version do I need? Which CPUs?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans"><p>Android 12 or newer, on an arm64 phone (almost every phone since 2021). The OpenVPN binary bundled in the APK is arm64-only.</p></div>
     </details>
-    <details class="card">
-      <summary>Do I need a VPN subscription?</summary>
-      <div class="a"><p>VPN Connect is a client for your own OpenVPN server or profile. You need a server you control that accepts username/password plus TOTP (the SCRV1 flow). The app ships with no server defaults.</p></div>
+    <details class="faq-item">
+      <summary><span>Do I need a VPN subscription?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans"><p>VPN Connect is a client for your own OpenVPN server or profile. You need a server you control that accepts username/password plus TOTP (the SCRV1 flow). The app ships with no server defaults.</p></div>
     </details>
   </div>
 
-  <div lang-block="id">
-    <details class="card" open>
-      <summary>Apakah VPN menjangkau emulator Android di PC atau Mac saya?</summary>
-      <div class="a">
+  <div lang-block="id" class="faq-list">
+    <details class="faq-item" open>
+      <summary><span>Apakah VPN menjangkau emulator Android di PC atau Mac saya?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans">
         <p>Tergantung cara emulator berjejaring. Dua kasus:</p>
         <p><b>NAT lewat host</b> (emulator Android Studio, LDPlayer mode NAT): trafik emulator memang keluar lewat komputer, jadi sudah ikut VPN.</p>
         <p><b>Bridged atau virtual switch</b> (MuMu, WSA, BlueStacks 5 Hyper-V, Parallels mode bridged): emulator berdiri sejajar dengan komputer di jaringan dan melewati tabel routing-nya sepenuhnya, jadi VPN desktop mana pun tidak bisa melihat trafiknya.</p>
-        <p>Untuk kasus kedua, buka <b>Pengaturan &gt; Jaringan &gt; Bagikan VPN ke emulator</b> (Mac dan Windows). App menjalankan proxy HTTP kecil, menampilkan alamat dan port (8866) untuk diisi di pengaturan proxy emulator, dan trafik emulator lalu keluar lewat host dan masuk tunnel. Matikan lagi setelah selesai, karena selama aktif siapa pun di jaringan yang sama bisa memakainya.</p>
-        <p>Di Windows, pertama kali dinyalakan firewall mungkin meminta izin sekali.</p>
+        <p>Untuk kasus kedua, buka <b>Pengaturan &gt; Jaringan &gt; Bagikan VPN ke emulator</b> (Mac dan Windows). App menjalankan proxy HTTP kecil, menampilkan alamat dan port (<code>8866</code>) untuk diisi di pengaturan proxy emulator, dan trafik HTTP/HTTPS emulator lalu keluar lewat host dan masuk tunnel. Matikan lagi setelah selesai, karena selama aktif siapa pun di jaringan lokal yang sama bisa memakainya.</p>
+        <p>Catatan: proxy HTTP meneruskan trafik TCP/HTTP/HTTPS, bukan paket UDP mentah—meski tunnel OpenVPN-nya sendiri memakai UDP. Di Windows, pertama kali dinyalakan firewall mungkin meminta izin sekali.</p>
       </div>
     </details>
-    <details class="card">
-      <summary>UDP atau TCP, mana yang harus dipilih?</summary>
-      <div class="a">
-        <p>Samakan dengan profil dan server kamu. Kalau baris <code>remote</code> di .ovpn tertulis <code>proto udp</code>, pilih UDP; kalau tcp, pilih TCP. UDP biasanya lebih cepat dan menjadi bawaan OpenVPN; TCP lebih tembus di jaringan yang memblokir atau membatasi UDP.</p>
+    <details class="faq-item">
+      <summary><span>UDP atau TCP, mana yang harus dipilih?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans">
+        <p>Samakan dengan profil dan server kamu. Kalau baris <code>remote</code> di <code>.ovpn</code> tertulis <code>proto udp</code>, pilih UDP; kalau tcp, pilih TCP. UDP biasanya lebih cepat dan menjadi bawaan OpenVPN; TCP lebih tembus di jaringan yang memblokir atau membatasi UDP.</p>
         <p>Saat kamu memilih berkas profil, app membaca baris <code>remote</code> pertamanya dan mengisi server, port, serta protokol untukmu, jadi biasanya tidak perlu disentuh.</p>
       </div>
     </details>
-    <details class="card">
-      <summary>Di mana password dan seed TOTP saya disimpan?</summary>
-      <div class="a"><p>Hanya di perangkatmu, di penyimpanan yang dilindungi OS: Keychain di macOS, DPAPI di Windows, penyimpanan privat app di Android. Keduanya diserahkan ke OpenVPN lewat socket manajemen dan tidak pernah ditulis ke berkas, log, atau dikirim ke mana pun. Mereka hanya ada di cadangan .vpnc kalau kamu mengekspornya sendiri, terkunci kata sandi buatanmu.</p></div>
+    <details class="faq-item">
+      <summary><span>Di mana password dan seed TOTP saya disimpan?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans"><p>Hanya di perangkatmu, di penyimpanan yang dilindungi OS: penyimpanan terenkripsi lokal / Keychain di macOS, DPAPI di Windows, penyimpanan privat app di Android. Keduanya diserahkan ke OpenVPN lewat socket manajemen dan tidak pernah ditulis ke berkas, log, atau dikirim ke mana pun. Mereka hanya ada di cadangan <code>.vpnc</code> kalau kamu mengekspornya sendiri, terkunci kata sandi buatanmu.</p></div>
     </details>
-    <details class="card">
-      <summary>App tertahan di "Menyiapkan" atau "Memutuskan" selamanya (Windows).</summary>
-      <div class="a"><p>Itu bug sungguhan yang diperbaiki di 1.0.10: di sebagian PC, Windows menolak pengawas proses dan urutan koneksi atau pemutusan berhenti di tengah. Perbarui ke rilis terbaru. Kalau masih terjadi, buka Pengaturan &gt; Log, salin log-nya, dan kirimkan.</p></div>
+    <details class="faq-item">
+      <summary><span>App tertahan di "Menyiapkan" atau "Memutuskan" selamanya (Windows).</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans"><p>Itu bug sungguhan yang diperbaiki di 1.0.10: di sebagian PC, Windows menolak pengawas proses dan urutan koneksi atau pemutusan berhenti di tengah. Perbarui ke rilis terbaru. Kalau masih terjadi, buka Pengaturan &gt; Log, salin log-nya, dan kirimkan.</p></div>
     </details>
-    <details class="card">
-      <summary>Internet mati setelah VPN diputus.</summary>
-      <div class="a"><p>Buka Pengaturan &gt; Jaringan &gt; <b>Pulihkan koneksi</b>. Tombol ini menghentikan OpenVPN yang tertinggal, menghapus rute yang ditambahkan VPN, memperbarui alamat Wi-Fi atau Ethernet yang memakai DHCP, dan membersihkan cache DNS. Di desktop meminta izin admin sekali. Di Android menilai ulang jaringan dan memberi tahu apakah internet menjawab; kalau tidak, coba mode pesawat.</p></div>
+    <details class="faq-item">
+      <summary><span>Internet mati setelah VPN diputus.</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans"><p>Buka Pengaturan &gt; Jaringan &gt; <b>Pulihkan koneksi</b>. Tombol ini menghentikan OpenVPN yang tertinggal, menghapus rute yang ditambahkan VPN, memperbarui alamat Wi-Fi atau Ethernet yang memakai DHCP, dan membersihkan cache DNS. Di desktop meminta izin admin sekali. Di Android menilai ulang jaringan dan memberi tahu apakah internet menjawab; kalau tidak, coba mode pesawat.</p></div>
     </details>
-    <details class="card">
-      <summary>Bagaimana memindahkan pengaturan ke perangkat baru?</summary>
-      <div class="a"><p>Pengaturan &gt; Cadangan &gt; Ekspor menulis berkas .vpnc terenkripsi yang dikunci kata sandi pilihanmu (minimal 8 karakter). Di perangkat baru, Pengaturan &gt; Cadangan &gt; Impor dan masukkan kata sandi yang sama. Berkasnya membawa server, port, protokol, akun, seed TOTP, profil, dan preferensi, dan format yang sama terbuka di ketiga platform.</p></div>
+    <details class="faq-item">
+      <summary><span>Bagaimana memindahkan pengaturan ke perangkat baru?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans"><p>Pengaturan &gt; Cadangan &gt; Ekspor menulis berkas <code>.vpnc</code> terenkripsi yang dikunci kata sandi pilihanmu (minimal 8 karakter). Di perangkat baru, Pengaturan &gt; Cadangan &gt; Impor dan masukkan kata sandi yang sama. Berkasnya membawa server, port, protokol, akun, seed TOTP, profil, dan preferensi, dan format yang sama terbuka di ketiga platform.</p></div>
     </details>
-    <details class="card">
-      <summary>macOS bilang app tidak bisa diverifikasi. Windows menampilkan SmartScreen.</summary>
-      <div class="a"><p>Wajar saat pertama dibuka: app ditandatangani sendiri, tidak dinotarisasi Apple atau Microsoft. Di macOS, buka Pengaturan Sistem &gt; Privasi &amp; Keamanan lalu klik "Tetap Buka" sekali. Di Windows, klik "More info" lalu "Run anyway" sekali. Unduh hanya dari situs ini atau rilis GitHub resmi.</p></div>
+    <details class="faq-item">
+      <summary><span>macOS bilang app tidak bisa diverifikasi. Windows menampilkan SmartScreen.</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans"><p>Wajar saat pertama dibuka: app ditandatangani sendiri, tidak dinotarisasi Apple atau Microsoft. Di macOS, buka Pengaturan Sistem &gt; Privasi &amp; Keamanan lalu klik "Tetap Buka" sekali. Di Windows, klik "More info" lalu "Run anyway" sekali. Unduh hanya dari situs ini atau rilis GitHub resmi.</p></div>
     </details>
-    <details class="card">
-      <summary>Bagaimana cara kerja update?</summary>
-      <div class="a"><p>App mengecek rilis terbaru di GitHub. Kalau ada yang lebih baru, app menawarkannya; setelah kamu konfirmasi, app mengunduh asetnya, memeriksa SHA-256-nya (dan tanda tangan app di macOS), memasangnya, dan terbuka lagi dengan popup "yang baru". Di Windows installer meminta satu persetujuan UAC. Di Android kamu konfirmasi di popup update lalu installer Android melanjutkannya.</p></div>
+    <details class="faq-item">
+      <summary><span>Bagaimana cara kerja update?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans"><p>App mengecek rilis terbaru di GitHub. Kalau ada yang lebih baru, app menawarkannya; setelah kamu konfirmasi, app mengunduh asetnya, memeriksa SHA-256-nya (dan tanda tangan app di macOS), memasangnya, dan terbuka lagi dengan popup "yang baru". Di Windows installer meminta satu persetujuan UAC. Di Android kamu konfirmasi di popup update lalu installer Android melanjutkannya.</p></div>
     </details>
-    <details class="card">
-      <summary>Butuh Android versi berapa? CPU apa?</summary>
-      <div class="a"><p>Android 12 atau lebih baru, di HP arm64 (hampir semua HP sejak 2021). Biner OpenVPN yang dibawa APK hanya untuk arm64.</p></div>
+    <details class="faq-item">
+      <summary><span>Butuh Android versi berapa? CPU apa?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans"><p>Android 12 atau lebih baru, di HP arm64 (hampir semua HP sejak 2021). Biner OpenVPN yang dibawa APK hanya untuk arm64.</p></div>
     </details>
-    <details class="card">
-      <summary>Apakah saya butuh langganan VPN?</summary>
-      <div class="a"><p>VPN Connect adalah klien untuk server OpenVPN atau profil milikmu sendiri. Kamu butuh server yang kamu kuasai yang menerima username/password plus TOTP (alur SCRV1). App tidak membawa bawaan server apa pun.</p></div>
+    <details class="faq-item">
+      <summary><span>Apakah saya butuh langganan VPN?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans"><p>VPN Connect adalah klien untuk server OpenVPN atau profil milikmu sendiri. Kamu butuh server yang kamu kuasai yang menerima username/password plus TOTP (alur SCRV1). App tidak membawa bawaan server apa pun.</p></div>
     </details>
   </div>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <a class="brand" href="./"><img src="assets/snail.png" alt=""><span>VPN Connect</span></a>
-    <div class="foot-col">
-      <b data-i18n="foot-site">Site</b>
-      <a href="./#changelog" data-i18n="nav-changelog">Changelog</a>
-      <a href="privacy.html" data-i18n="nav-privacy">Privacy</a>
-      <a href="terms.html" data-i18n="nav-terms">Terms</a>
+<footer class="site-footer">
+  <div class="snail-track" aria-hidden="true">
+    <span class="snail-cruiser"><img src="assets/snail.png" alt="" width="26" height="26"></span>
+  </div>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="./"><img class="brand-mark" src="assets/snail.png" alt="" width="30" height="30"><span>VPN Connect</span></a>
+        <p class="foot-brand-copy" data-i18n="foot-brand-p">OpenVPN SCRV1 + TOTP client for macOS, Windows, and Android. Zero telemetry, zero subscriptions.</p>
+      </div>
+      <div class="foot-col">
+        <b data-i18n="foot-get">Download</b>
+        <a href="https://github.com/FauziFerdiansyah/vpn-connect-mac/releases/latest" rel="noopener" data-i18n="foot-mac">macOS (.dmg)</a>
+        <a href="https://github.com/FauziFerdiansyah/vpn-connect-win/releases/latest" rel="noopener" data-i18n="foot-win">Windows (.exe)</a>
+        <a href="https://github.com/FauziFerdiansyah/vpn-connect-android/releases/latest" rel="noopener" data-i18n="foot-android">Android (.apk)</a>
+      </div>
+      <div class="foot-col">
+        <b data-i18n="foot-site">Documentation</b>
+        <a href="./#changelog" data-i18n="nav-changelog">Changelog</a>
+        <a href="privacy.html" data-i18n="nav-privacy">Privacy</a>
+        <a href="terms.html" data-i18n="nav-terms">Terms</a>
+      </div>
+      <div class="foot-col">
+        <b data-i18n="foot-src">Source code</b>
+        <a href="https://github.com/FauziFerdiansyah/vpn-connect-mac" rel="noopener">vpn-connect-mac</a>
+        <a href="https://github.com/FauziFerdiansyah/vpn-connect-win" rel="noopener">vpn-connect-win</a>
+        <a href="https://github.com/FauziFerdiansyah/vpn-connect-android" rel="noopener">vpn-connect-android</a>
+      </div>
     </div>
+    <div class="foot-meta">
+      <span data-i18n="foot-copy">Built by Fauzi Ferdiansyah. Free &amp; open source.</span>
+      <span class="foot-hint" data-i18n="wordband-hint">Move cursor or click through the dots</span>
+    </div>
+  </div>
+  <div class="wordband" data-wordmark-band data-wordmark="VPN Connect" data-font='"Bricolage Grotesque","Plus Jakarta Sans",sans-serif' data-weight="800" data-ink="#f7efe2" data-warm="#f59e0b" data-crop="0.14" aria-label="VPN Connect">
+    <canvas aria-hidden="true"></canvas>
   </div>
 </footer>
 
+<script src="assets/ambient.js"></script>
+<script src="assets/motion.js"></script>
+<script src="assets/wordmark.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

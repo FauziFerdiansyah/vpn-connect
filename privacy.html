@@ -6,25 +6,45 @@
 <title>Privacy — VPN Connect</title>
 <meta name="description" content="VPN Connect privacy policy: what stays on your device, what leaves it, and what this site collects.">
 <link rel="canonical" href="https://fauzi.is-a.dev/vpn-connect/privacy.html">
+<meta name="theme-color" content="#0c0704">
 <link rel="icon" type="image/png" href="assets/snail.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body data-page="privacy">
 
-<nav class="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="./"><img src="assets/snail.png" alt=""><span>VPN Connect</span></a>
-    <div class="nav-links" id="navlinks">
-      <a href="./" data-i18n="nav-platforms">Download</a>
-      <a href="faq.html" data-i18n="nav-faq">FAQ</a>
-      <a href="https://github.com/FauziFerdiansyah/vpn-connect" rel="noopener">GitHub</a>
-      <span class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="id" aria-pressed="false">ID</button>
-      </span>
+<canvas id="ambient-canvas" aria-hidden="true"></canvas>
+<div class="ambient-veil" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Primary">
+  <div class="nav-shell">
+    <div class="nav-in">
+      <a class="brand" href="./">
+        <img class="brand-mark" src="assets/snail.png" alt="VPN Connect logo" width="30" height="30">
+        <span>VPN Connect</span>
+        <span class="brand-tag">v1.0.13</span>
+      </a>
+      <div class="header-cruise" aria-hidden="true">
+        <span class="header-cruise-snail"><img src="assets/snail.png" alt="" width="19" height="19"></span>
+      </div>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navlinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-links" id="navlinks">
+        <a href="./#platforms" data-i18n="nav-platforms">Download</a>
+        <a href="faq.html" data-i18n="nav-faq">FAQ</a>
+        <a href="privacy.html" aria-current="page" data-i18n="nav-privacy">Privacy</a>
+        <a href="terms.html" data-i18n="nav-terms">Terms</a>
+        <span class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="id" aria-pressed="false">ID</button>
+        </span>
+      </div>
+    </div>
+    <div class="nav-rail" aria-hidden="true">
+      <div class="nav-rail-fill" id="nav-progress"></div>
     </div>
   </div>
 </nav>
@@ -32,12 +52,12 @@
 <main class="wrap doc">
   <div lang-block="en">
     <h1>Privacy</h1>
-    <p class="updated">Last updated December 2025.</p>
+    <p class="updated">Last updated December 2026.</p>
     <p>VPN Connect is a personal VPN client. There is no account, no analytics, no crash reporting, no ads, and nothing is sent to the developer. This page lists everything the apps and this site do with data.</p>
 
     <h2>What stays on your device</h2>
     <ul>
-      <li><b>Server, account, and TOTP seed.</b> Stored in OS-protected storage: the Keychain on macOS, DPAPI on Windows, private app storage on Android. They reach OpenVPN over its local management socket and are never written to a file, a log, or sent anywhere.</li>
+      <li><b>Server, account, and TOTP seed.</b> Stored in OS-protected storage: local encrypted storage / Keychain on macOS, DPAPI on Windows, private app storage on Android. They reach OpenVPN over its local management socket and are never written to a file, a log, or sent anywhere.</li>
       <li><b>Your .ovpn profile.</b> Kept in the app's own folder and used only to build the OpenVPN config.</li>
       <li><b>Settings and the session log.</b> Preferences and the in-app log live on the device. The log is in-memory and leaves only if you copy it out yourself.</li>
       <li><b>App exclusions.</b> The list of packages you exclude on Android is a local preference; the app itself is always excluded so it can keep updating.</li>
@@ -66,12 +86,12 @@
 
   <div lang-block="id">
     <h1>Privasi</h1>
-    <p class="updated">Terakhir diperbarui Desember 2025.</p>
+    <p class="updated">Terakhir diperbarui Desember 2026.</p>
     <p>VPN Connect adalah klien VPN pribadi. Tidak ada akun, tidak ada analitik, tidak ada pelaporan crash, tidak ada iklan, dan tidak ada yang dikirim ke pembuat. Halaman ini memuat semua yang dilakukan app dan situs ini dengan data.</p>
 
     <h2>Yang tetap di perangkatmu</h2>
     <ul>
-      <li><b>Server, akun, dan seed TOTP.</b> Disimpan di penyimpanan yang dilindungi OS: Keychain di macOS, DPAPI di Windows, penyimpanan privat app di Android. Mereka diserahkan ke OpenVPN lewat socket manajemen lokal dan tidak pernah ditulis ke berkas, log, atau dikirim ke mana pun.</li>
+      <li><b>Server, akun, dan seed TOTP.</b> Disimpan di penyimpanan yang dilindungi OS: penyimpanan terenkripsi lokal / Keychain di macOS, DPAPI di Windows, penyimpanan privat app di Android. Mereka diserahkan ke OpenVPN lewat socket manajemen lokal dan tidak pernah ditulis ke berkas, log, atau dikirim ke mana pun.</li>
       <li><b>Profil .ovpn kamu.</b> Disimpan di folder milik app dan hanya dipakai untuk membangun konfigurasi OpenVPN.</li>
       <li><b>Pengaturan dan log sesi.</b> Preferensi dan log dalam app ada di perangkat. Log tersimpan di memori dan hanya keluar kalau kamu menyalinnya sendiri.</li>
       <li><b>Pengecualian aplikasi.</b> Daftar paket yang kamu kecualikan di Android adalah preferensi lokal; app-nya sendiri selalu dikecualikan agar tetap bisa update.</li>
@@ -99,17 +119,48 @@
   </div>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <a class="brand" href="./"><img src="assets/snail.png" alt=""><span>VPN Connect</span></a>
-    <div class="foot-col">
-      <b data-i18n="foot-site">Site</b>
-      <a href="faq.html" data-i18n="nav-faq">FAQ</a>
-      <a href="terms.html" data-i18n="nav-terms">Terms</a>
+<footer class="site-footer">
+  <div class="snail-track" aria-hidden="true">
+    <span class="snail-cruiser"><img src="assets/snail.png" alt="" width="26" height="26"></span>
+  </div>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="./"><img class="brand-mark" src="assets/snail.png" alt="" width="30" height="30"><span>VPN Connect</span></a>
+        <p class="foot-brand-copy" data-i18n="foot-brand-p">OpenVPN SCRV1 + TOTP client for macOS, Windows, and Android. Zero telemetry, zero subscriptions.</p>
+      </div>
+      <div class="foot-col">
+        <b data-i18n="foot-get">Download</b>
+        <a href="https://github.com/FauziFerdiansyah/vpn-connect-mac/releases/latest" rel="noopener" data-i18n="foot-mac">macOS (.dmg)</a>
+        <a href="https://github.com/FauziFerdiansyah/vpn-connect-win/releases/latest" rel="noopener" data-i18n="foot-win">Windows (.exe)</a>
+        <a href="https://github.com/FauziFerdiansyah/vpn-connect-android/releases/latest" rel="noopener" data-i18n="foot-android">Android (.apk)</a>
+      </div>
+      <div class="foot-col">
+        <b data-i18n="foot-site">Documentation</b>
+        <a href="./#changelog" data-i18n="nav-changelog">Changelog</a>
+        <a href="faq.html" data-i18n="nav-faq">FAQ</a>
+        <a href="terms.html" data-i18n="nav-terms">Terms</a>
+      </div>
+      <div class="foot-col">
+        <b data-i18n="foot-src">Source code</b>
+        <a href="https://github.com/FauziFerdiansyah/vpn-connect-mac" rel="noopener">vpn-connect-mac</a>
+        <a href="https://github.com/FauziFerdiansyah/vpn-connect-win" rel="noopener">vpn-connect-win</a>
+        <a href="https://github.com/FauziFerdiansyah/vpn-connect-android" rel="noopener">vpn-connect-android</a>
+      </div>
     </div>
+    <div class="foot-meta">
+      <span data-i18n="foot-copy">Built by Fauzi Ferdiansyah. Free &amp; open source.</span>
+      <span class="foot-hint" data-i18n="wordband-hint">Move cursor or click through the dots</span>
+    </div>
+  </div>
+  <div class="wordband" data-wordmark-band data-wordmark="VPN Connect" data-font='"Bricolage Grotesque","Plus Jakarta Sans",sans-serif' data-weight="800" data-ink="#f7efe2" data-warm="#f59e0b" data-crop="0.14" aria-label="VPN Connect">
+    <canvas aria-hidden="true"></canvas>
   </div>
 </footer>
 
+<script src="assets/ambient.js"></script>
+<script src="assets/motion.js"></script>
+<script src="assets/wordmark.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

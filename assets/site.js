@@ -1,125 +1,185 @@
-/* Site i18n (English default, Indonesian toggle) + nav behavior. */
+/* Site i18n (English default, Indonesian toggle) + mobile nav behavior. */
 (function () {
   'use strict';
 
   var T = {
     en: {
       'page-title': 'VPN Connect — OpenVPN for macOS, Windows & Android',
-      'page-description': 'VPN Connect carries one OpenVPN profile across macOS, Windows, and Android: reconnects that survive sleep and network hops, a live traffic graph, encrypted backups, in-app updates, and bilingual English/Indonesian UI.',
+      'page-description': 'VPN Connect carries one OpenVPN SCRV1 + TOTP profile across macOS, Windows, and Android: rock-solid reconnects, live traffic graph, emulator relay, encrypted .vpnc backups, and verified in-app updates.',
       'nav-platforms': 'Download',
-      'nav-features': 'Features',
+      'nav-features': 'Capabilities',
       'nav-changelog': 'Changelog',
       'nav-faq': 'FAQ',
       'nav-privacy': 'Privacy',
       'nav-terms': 'Terms',
-      'hero-kicker': 'Free, open source, three platforms',
-      'hero-title': 'One OpenVPN profile.<br><span class="grad">Every device you own.</span>',
-      'hero-sub': 'VPN Connect carries your VPN setup across macOS, Windows, and Android, with reconnects that survive sleep and network hops, a live traffic graph, and encrypted backups that move with you.',
-      'dl-mac': 'Mac', 'dl-win': 'Windows', 'dl-android': 'Android',
-      'hero-note': 'Signed, hashed, and updated in-app. Your credentials never leave your device.',
-      'wordband-hint': 'Run your cursor through the dots',
+
+      'hero-eyebrow': 'OpenVPN SCRV1 + TOTP · Free & Open Source',
+      'hero-title': 'One OpenVPN profile.<br><em>Every device</em> you work on.',
+      'hero-sub': 'Native macOS, Windows, and Android clients built around the same profile, the same encrypted .vpnc backups, and a supervisor that reconnects cleanly after sleep, Wi-Fi switches, and dropped tunnels.',
+      'cta-mac': 'Download for macOS',
+      'cta-win': 'Download for Windows',
+      'cta-android': 'Download for Android',
+      'cta-all': 'All platforms',
+      'alt-also': 'Also available for:',
+      'spec-store-k': 'Credentials',
+      'spec-store-v': 'OS-protected, local only',
+      'spec-backup-k': 'Portable backup',
+      'spec-backup-v': 'AES-256 encrypted .vpnc',
+      'spec-tel-k': 'Telemetry',
+      'spec-tel-v': 'Zero analytics or accounts',
+      'stage-title': 'Connected · macOS',
+      'stage-sub': 'SCRV1 + TOTP · 60s live graph',
+
       'plat-kicker': 'Download',
-      'plat-title': 'Pick your platform.',
-      'plat-sub': 'Same profile format, same encrypted backups, same look. Install the app for your device and it walks you through the rest.',
-      'ver-mac': 'v1.0.13 · menu bar app · Apple Silicon + Intel',
-      'ver-win': 'v1.0.13 · Windows 8.1, 10, 11 · installer includes OpenVPN',
-      'ver-android': 'v1.15 · Android 12+ · arm64 · sideload APK',
-      'plat-mac': 'Lives in the menu bar with a connect switch and live graph. Updates itself in the background and restores the network if a drop ever leaves you offline.',
-      'plat-win': 'A tray app for Windows 8.1 through 11. The installer bundles OpenVPN, so there is nothing else to set up. One UAC prompt per update.',
-      'plat-android': 'Runs on the phone itself, with per-app exclusions that let chosen apps bypass the tunnel. Updates land as a popup in Settings.',
-      'dl-dmg': 'Download .dmg', 'dl-exe': 'Download .exe', 'dl-apk': 'Download .apk',
-      'feat-kicker': 'Features',
-      'feat-title': 'Built to stay connected.',
-      'feat-sub': 'The parts that make a VPN livable day to day, not just the tunnel itself.',
-      'f1-t': 'Reconnects that survive real life',
-      'f1-p': 'Network changes, laptop sleep, a dropped tunnel: the supervisor restarts OpenVPN with backoff and parks it politely while there is no network at all.',
-      'f2-t': 'Live traffic graph',
-      'f2-p': 'One bar per second, download above the line and upload below, on every platform. See the tunnel working at a glance.',
-      'f3-t': 'Encrypted .vpnc backups',
-      'f3-p': 'Export the whole setup locked with your own passphrase, and import it on a new Mac, PC, or phone. One format across all three apps.',
-      'f4-t': 'App exclusions on Android',
-      'f4-p': 'Split tunneling, the way WARP does it: check the apps that should bypass the VPN and they use the normal connection.',
-      'f5-t': 'Verified in-app updates',
-      'f5-p': 'Updates are checked against the release hash and, on macOS, the app signature. A popup shows what changed after each install.',
-      'f6-t': 'English and Indonesian',
-      'f6-p': 'Every string in the apps is bilingual, and so is this site. Pick your language in Settings or with the toggle above.',
+      'plat-title': 'Three native apps, one format.',
+      'plat-sub': 'Pick your machine. No server subscriptions, no Electron wrappers, and your credentials never touch a third-party server.',
+      'mac-desc': 'Menu bar app with live traffic graph, background updates, emulator HTTP relay, and one-click network recovery.',
+      'mac-req': 'Apple Silicon + Intel · Self-signed DMG',
+      'win-desc': 'System tray app for Windows 8.1 through 11. The installer bundles OpenVPN and runs through the interactive service.',
+      'win-req': 'Windows 8.1 / 10 / 11 · OpenVPN included',
+      'android-desc': 'On-device VpnService client with per-app split tunneling (exclusions), live graph, and in-app APK update popups.',
+      'android-req': 'Android 12+ · arm64 · Sideload APK',
+      'dl-dmg': 'Download .dmg',
+      'dl-exe': 'Download .exe',
+      'dl-apk': 'Download .apk',
+      'dl-detected': 'Detected OS',
+
+      'feat-kicker': 'Capabilities',
+      'feat-title': 'Engineered for the messy parts of daily VPN use.',
+      'feat-sub': 'Most clients stop at launching OpenVPN. VPN Connect handles what breaks after hour three.',
+      'cap-note-html': '<strong>Privacy architecture:</strong> passwords and TOTP seeds reach OpenVPN over a local management socket and are never written to auth files or logs.',
+      'f1-t': 'Reconnects that survive sleep and Wi-Fi hops',
+      'f1-p': 'Network fingerprint monitoring detects interface or IP changes, waits politely while offline, and restarts OpenVPN with exponential backoff so sessions do not die silently.',
+      'f2-t': 'Live traffic graph at 1 bar per second',
+      'f2-p': 'Download above the baseline, upload below, using the exact same square-root scaling across macOS, Windows, and Android. Confirm traffic is flowing at a glance.',
+      'mt-label': 'Tunnel throughput',
+      'f3-t': 'Encrypted .vpnc backups across every OS',
+      'f3-p': 'Moving to a new laptop or phone takes one file. Export your server, profile, account, TOTP seed, and preferences locked with your own passphrase and import it on any platform.',
+      'f4-t': 'Emulator relay on desktop, app exclusions on Android',
+      'f4-p': 'Bridged or Hyper-V emulators bypass host routing. Toggle "Share the VPN with emulators" on Mac or Windows to expose a local HTTP proxy on port 8866. On Android, exclude chosen apps from the tunnel like WARP.',
+      'f5-t': 'Verified updates with explicit confirmation',
+      'f5-p': 'Reads latest.json directly from GitHub releases, asks you to confirm before downloading, checks the SHA-256 hash (plus signature on macOS), and pops up what changed after install.',
+      'f6-t': 'One-click "Restore internet" after a bad drop',
+      'f6-p': 'If a dropped tunnel ever leaves stale routes or dead DNS behind, Settings > Network cleans leftover processes, removes VPN routes, renews DHCP adapters, and verifies connectivity.',
+
       'cl-kicker': 'Changelog',
-      'cl-title': 'What changed, per platform.',
-      'cl-sub': 'The same history each app shows at the bottom of its Settings page.',
+      'cl-title': 'Every release, per platform.',
+      'cl-sub': 'The exact history embedded offline at the bottom of each app\'s Settings screen.',
+
       'faq-kicker': 'FAQ',
-      'faq-title': 'Questions, answered.',
-      'faq-sub': 'The full list lives on the',
-      'faq-link': 'FAQ page',
-      'q-emulator': 'Does the VPN cover an Android emulator on my PC?',
-      'a-emulator': 'It depends on the emulator\'s networking. Emulators that NAT through the host, like the Android Studio emulator, go through the tunnel. Emulators that run on a virtual switch, like Hyper-V based ones (MuMu, WSA, BlueStacks 5 Hyper-V), bypass the host routing table entirely, so no desktop VPN can cover them. For those, install the Android app inside the emulator instead.',
+      'faq-title': 'Straight answers.',
+      'faq-sub': 'Emulator networking, UDP vs TCP, credentials, and recovery.',
+      'faq-all': 'Read all FAQ entries',
+      'q-emulator': 'Does the VPN cover an Android emulator on my PC or Mac?',
+      'a-emulator': 'NAT emulators (Android Studio, LDPlayer NAT) already route through your host VPN. Bridged or Hyper-V emulators (MuMu, WSA, BlueStacks 5 Hyper-V) bypass host routing—for those, turn on Settings > Network > "Share the VPN with emulators" on Mac or Windows and point the emulator HTTP proxy to the shown address on port 8866. Turn it off again when finished.',
       'q-proto': 'UDP or TCP, which should I pick?',
-      'a-proto': '<p>Match the protocol to your profile and server. If the remote line in your .ovpn says <code>proto udp</code>, pick UDP; if it says tcp, pick TCP. UDP is usually faster; TCP gets through stricter networks. When you import a profile, the app fills this in for you.</p>',
+      'a-proto': '<p>Match the protocol to your profile and server. If the remote line in your <code>.ovpn</code> says <code>proto udp</code>, pick UDP; if it says tcp, pick TCP. UDP is usually faster; TCP survives networks that block UDP. Importing a profile fills server, port, and protocol automatically.</p>',
       'q-secrets': 'Where do my password and TOTP seed live?',
-      'a-secrets': 'On your device only, in OS-protected storage (Keychain on macOS, DPAPI on Windows, private app storage on Android). They are sent to OpenVPN over its management socket, never written to a file, a log, or this website.',
-      'foot-get': 'Get the app',
-      'foot-mac': 'macOS (.dmg)', 'foot-win': 'Windows (.exe)', 'foot-android': 'Android (.apk)',
-      'foot-site': 'Site', 'foot-src': 'Source',
-      'foot-repo-mac': 'vpn-connect-mac', 'foot-repo-win': 'vpn-connect-win', 'foot-repo-android': 'vpn-connect-android',
-      'foot-copy': 'Built by Fauzi Ferdiansyah. Free and open source. Your VPN credentials never leave your device.'
+      'a-secrets': 'Strictly on your device, in OS-protected storage (local encrypted store / Keychain on macOS, DPAPI on Windows, private app storage on Android). They are passed to OpenVPN over its local management socket and never written to a file, a log, or sent anywhere.',
+      'q-restore': 'What if the internet stops working after disconnecting?',
+      'a-restore': 'Open Settings > Network > Restore internet. On desktop it stops any leftover app-owned OpenVPN process, clears VPN routes, renews DHCP adapters, flushes DNS, and checks connectivity. On Android it re-validates the network.',
+
+      'foot-cta-t': 'Ready to switch?',
+      'foot-cta-p': 'Free, open source, bilingual English and Indonesian. Download the build for your device.',
+      'foot-brand-p': 'OpenVPN SCRV1 + TOTP client for macOS, Windows, and Android. Zero telemetry, zero subscriptions.',
+      'foot-status': 'macOS 1.0.13 · Windows 1.0.13 · Android 1.15',
+      'foot-get': 'Download',
+      'foot-mac': 'macOS (.dmg)',
+      'foot-win': 'Windows (.exe)',
+      'foot-android': 'Android (.apk)',
+      'foot-site': 'Documentation',
+      'foot-src': 'Source code',
+      'foot-copy': 'Built by Fauzi Ferdiansyah. Free & open source.',
+      'wordband-hint': 'Move cursor or click through the dots'
     },
     id: {
       'page-title': 'VPN Connect — OpenVPN untuk macOS, Windows & Android',
-      'page-description': 'VPN Connect membawa satu profil OpenVPN ke macOS, Windows, dan Android: sambung ulang yang bertahan saat sleep dan pindah jaringan, grafik lalu lintas langsung, cadangan terenkripsi, pembaruan dari dalam app, dan UI dua bahasa.',
+      'page-description': 'VPN Connect membawa satu profil OpenVPN SCRV1 + TOTP ke macOS, Windows, dan Android: sambung ulang tangguh, grafik trafik langsung, relay emulator, cadangan .vpnc terenkripsi, dan update dalam app.',
       'nav-platforms': 'Unduh',
-      'nav-features': 'Fitur',
+      'nav-features': 'Kemampuan',
       'nav-changelog': 'Catatan perubahan',
       'nav-faq': 'FAQ',
       'nav-privacy': 'Privasi',
       'nav-terms': 'Ketentuan',
-      'hero-kicker': 'Gratis, open source, tiga platform',
-      'hero-title': 'Satu profil OpenVPN.<br><span class="grad">Semua perangkatmu.</span>',
-      'hero-sub': 'VPN Connect membawa pengaturan VPN kamu ke macOS, Windows, dan Android, dengan sambung ulang yang bertahan saat sleep dan pindah jaringan, grafik lalu lintas langsung, dan cadangan terenkripsi yang ikut pindah.',
-      'dl-mac': 'Mac', 'dl-win': 'Windows', 'dl-android': 'Android',
-      'hero-note': 'Ditandatangani, di-hash, dan diperbarui dari dalam app. Kredensial kamu tidak pernah keluar dari perangkat.',
-      'wordband-hint': 'Gerakkan kursor lewati titik-titiknya',
+
+      'hero-eyebrow': 'OpenVPN SCRV1 + TOTP · Gratis & Open Source',
+      'hero-title': 'Satu profil OpenVPN.<br><em>Semua perangkat</em> kerjamu.',
+      'hero-sub': 'Klien native untuk macOS, Windows, dan Android dengan format profil yang sama, cadangan .vpnc terenkripsi yang saling tukar, dan supervisor yang otomatis menyambung ulang setelah sleep atau pindah Wi-Fi.',
+      'cta-mac': 'Unduh untuk macOS',
+      'cta-win': 'Unduh untuk Windows',
+      'cta-android': 'Unduh untuk Android',
+      'cta-all': 'Semua platform',
+      'alt-also': 'Tersedia juga untuk:',
+      'spec-store-k': 'Kredensial',
+      'spec-store-v': 'Dilindungi OS, lokal saja',
+      'spec-backup-k': 'Cadangan portabel',
+      'spec-backup-v': '.vpnc terenkripsi AES-256',
+      'spec-tel-k': 'Telemetri',
+      'spec-tel-v': 'Tanpa analitik atau akun',
+      'stage-title': 'Terhubung · macOS',
+      'stage-sub': 'SCRV1 + TOTP · grafik 60 dtk',
+
       'plat-kicker': 'Unduh',
-      'plat-title': 'Pilih platform kamu.',
-      'plat-sub': 'Format profil yang sama, cadangan terenkripsi yang sama, tampilan yang sama. Pasang app untuk perangkatmu dan sisanya dipandu.',
-      'ver-mac': 'v1.0.13 · app menu bar · Apple Silicon + Intel',
-      'ver-win': 'v1.0.13 · Windows 8.1, 10, 11 · installer sudah termasuk OpenVPN',
-      'ver-android': 'v1.15 · Android 12+ · arm64 · APK sideload',
-      'plat-mac': 'Hidup di menu bar dengan saklar koneksi dan grafik langsung. Memperbarui dirinya di latar belakang dan memulihkan jaringan kalau VPN terputus membuat internet mati.',
-      'plat-win': 'App tray untuk Windows 8.1 sampai 11. Installer-nya sudah membawa OpenVPN, jadi tidak ada yang perlu disiapkan lagi. Satu prompt UAC per update.',
-      'plat-android': 'Berjalan di HP langsung, dengan pengecualian per-aplikasi yang membiarkan app pilihan melewati tunnel. Update muncul sebagai popup di Pengaturan.',
-      'dl-dmg': 'Unduh .dmg', 'dl-exe': 'Unduh .exe', 'dl-apk': 'Unduh .apk',
-      'feat-kicker': 'Fitur',
-      'feat-title': 'Dibuat untuk tetap tersambung.',
-      'feat-sub': 'Bagian-bagian yang membuat VPN nyaman dipakai tiap hari, bukan cuma tunnel-nya.',
-      'f1-t': 'Sambung ulang yang tahan kondisi nyata',
-      'f1-p': 'Pindah jaringan, laptop sleep, tunnel terputus: supervisor menjalankan ulang OpenVPN dengan backoff dan memarkirnya dengan sopan saat tidak ada jaringan sama sekali.',
-      'f2-t': 'Grafik lalu lintas langsung',
-      'f2-p': 'Satu bar per detik, unduhan di atas garis dan unggahan di bawahnya, di semua platform. Lihat tunnel bekerja sekilas saja.',
-      'f3-t': 'Cadangan .vpnc terenkripsi',
-      'f3-p': 'Ekspor seluruh pengaturan terkunci kata sandi buatanmu, lalu impor di Mac, PC, atau HP baru. Satu format di ketiga app.',
-      'f4-t': 'Pengecualian aplikasi di Android',
-      'f4-p': 'Split tunneling seperti di WARP: centang aplikasi yang harus melewati VPN dan mereka memakai koneksi biasa.',
-      'f5-t': 'Pembaruan dari dalam app yang terverifikasi',
-      'f5-p': 'Update dicek terhadap hash rilis dan, di macOS, tanda tangan app. Popup menampilkan yang berubah setelah tiap pemasangan.',
-      'f6-t': 'Inggris dan Indonesia',
-      'f6-p': 'Semua teks di app dua bahasa, dan situs ini juga. Pilih bahasa di Pengaturan atau lewat tombol di atas.',
+      'plat-title': 'Tiga app native, satu format.',
+      'plat-sub': 'Pilih perangkatmu. Tanpa langganan server, tanpa wrapper berat, dan kredensialmu tidak pernah menyentuh server pihak ketiga.',
+      'mac-desc': 'App menu bar dengan grafik lalu lintas langsung, update di latar belakang, relay HTTP emulator, dan pemulihan jaringan sekali klik.',
+      'mac-req': 'Apple Silicon + Intel · DMG bertanda tangan sendiri',
+      'win-desc': 'App system tray untuk Windows 8.1 sampai 11. Installer sudah menyertakan OpenVPN dan berjalan lewat interactive service.',
+      'win-req': 'Windows 8.1 / 10 / 11 · OpenVPN sudah termasuk',
+      'android-desc': 'Klien VpnService langsung di HP dengan pengecualian per-aplikasi (split tunneling), grafik langsung, dan popup update APK.',
+      'android-req': 'Android 12+ · arm64 · APK sideload',
+      'dl-dmg': 'Unduh .dmg',
+      'dl-exe': 'Unduh .exe',
+      'dl-apk': 'Unduh .apk',
+      'dl-detected': 'OS terdeteksi',
+
+      'feat-kicker': 'Kemampuan',
+      'feat-title': 'Dirancang untuk bagian rumit pemakaian VPN harian.',
+      'feat-sub': 'Kebanyakan klien berhenti di sekadar menjalankan OpenVPN. VPN Connect menangani hal-hal yang sering putus di jam ketiga.',
+      'cap-note-html': '<strong>Arsitektur privasi:</strong> password dan seed TOTP dikirim ke OpenVPN lewat socket manajemen lokal, tidak pernah ditulis ke file auth atau log.',
+      'f1-t': 'Sambung ulang tahan sleep dan pindah Wi-Fi',
+      'f1-p': 'Pemantau sidik jaringan mendeteksi perubahan adaptor atau IP, menunggu sopan saat offline, dan memulai ulang OpenVPN dengan backoff agar sesi tidak mati diam-diam.',
+      'f2-t': 'Grafik lalu lintas langsung 1 bar per detik',
+      'f2-p': 'Unduhan di atas garis tengah, unggahan di bawahnya, dengan skala akar kuadrat yang persis sama di macOS, Windows, dan Android. Pastikan trafik mengalir dalam sekilas.',
+      'mt-label': 'Trafik tunnel',
+      'f3-t': 'Cadangan .vpnc terenkripsi lintas OS',
+      'f3-p': 'Pindah laptop atau HP cukup satu berkas. Ekspor server, profil, akun, seed TOTP, dan preferensi terkunci kata sandi pilihanmu lalu impor di platform mana saja.',
+      'f4-t': 'Relay emulator di desktop, pengecualian app di Android',
+      'f4-p': 'Emulator mode bridged atau Hyper-V melewati routing host. Aktifkan "Bagikan VPN ke emulator" di Mac atau Windows untuk membuka proxy HTTP lokal di port 8866. Di Android, kecualikan aplikasi pilihan seperti di WARP.',
+      'f5-t': 'Update terverifikasi dengan konfirmasi dulu',
+      'f5-p': 'Membaca latest.json langsung dari rilis GitHub, meminta konfirmasi sebelum mengunduh, mengecek hash SHA-256 (plus tanda tangan di macOS), lalu menampilkan popup catatan perubahan.',
+      'f6-t': 'Tombol "Pulihkan koneksi" sekali klik',
+      'f6-p': 'Jika putusnya tunnel meninggalkan rute nyangkut atau DNS macet, Pengaturan > Jaringan menghentikan proses tertinggal, menghapus rute VPN, memperbarui DHCP, dan mengecek internet.',
+
       'cl-kicker': 'Catatan perubahan',
-      'cl-title': 'Yang berubah, per platform.',
-      'cl-sub': 'Riwayat yang sama dengan yang ditampilkan tiap app di paling bawah halaman Pengaturan.',
+      'cl-title': 'Setiap rilis, per platform.',
+      'cl-sub': 'Riwayat yang persis sama dengan yang tertanam offline di paling bawah halaman Pengaturan tiap app.',
+
       'faq-kicker': 'FAQ',
-      'faq-title': 'Pertanyaan, terjawab.',
-      'faq-sub': 'Daftar lengkapnya ada di',
-      'faq-link': 'halaman FAQ',
-      'q-emulator': 'Apakah VPN menjangkau emulator Android di PC saya?',
-      'a-emulator': 'Tergantung jaringan emulatornya. Emulator yang NAT lewat host, seperti emulator Android Studio, ikut masuk tunnel. Emulator yang berjalan di virtual switch, seperti yang berbasis Hyper-V (MuMu, WSA, BlueStacks 5 Hyper-V), melewati tabel routing host sepenuhnya, jadi VPN desktop mana pun tidak bisa menjangkaunya. Untuk yang itu, pasang app Android di dalam emulatornya.',
+      'faq-title': 'Jawaban lugas.',
+      'faq-sub': 'Jaringan emulator, UDP vs TCP, kredensial, dan pemulihan.',
+      'faq-all': 'Baca semua pertanyaan FAQ',
+      'q-emulator': 'Apakah VPN menjangkau emulator Android di PC atau Mac saya?',
+      'a-emulator': 'Emulator NAT (Android Studio, LDPlayer NAT) sudah otomatis lewat VPN host. Emulator bridged atau Hyper-V (MuMu, WSA, BlueStacks 5 Hyper-V) melewati routing host—untuk itu, nyalakan Pengaturan > Jaringan > "Bagikan VPN ke emulator" di Mac atau Windows lalu arahkan proxy HTTP emulator ke alamat yang tampil di port 8866. Matikan lagi setelah selesai.',
       'q-proto': 'UDP atau TCP, mana yang harus dipilih?',
-      'a-proto': '<p>Samakan protokol dengan profil dan server kamu. Kalau baris remote di .ovpn tertulis <code>proto udp</code>, pilih UDP; kalau tcp, pilih TCP. UDP biasanya lebih cepat; TCP lebih tembus di jaringan ketat. Saat profil diimpor, app mengisinya otomatis.</p>',
+      'a-proto': '<p>Samakan protokol dengan profil dan server kamu. Kalau baris remote di <code>.ovpn</code> tertulis <code>proto udp</code>, pilih UDP; kalau tcp, pilih TCP. UDP biasanya lebih cepat; TCP lebih tembus di jaringan ketat. Mengimpor profil otomatis mengisi server, port, dan protokol.</p>',
       'q-secrets': 'Di mana password dan seed TOTP saya disimpan?',
-      'a-secrets': 'Hanya di perangkatmu, di penyimpanan yang dilindungi OS (Keychain di macOS, DPAPI di Windows, penyimpanan privat app di Android). Keduanya dikirim ke OpenVPN lewat socket manajemen, tidak pernah ditulis ke berkas, log, atau situs ini.',
-      'foot-get': 'Unduh app',
-      'foot-mac': 'macOS (.dmg)', 'foot-win': 'Windows (.exe)', 'foot-android': 'Android (.apk)',
-      'foot-site': 'Situs', 'foot-src': 'Kode sumber',
-      'foot-repo-mac': 'vpn-connect-mac', 'foot-repo-win': 'vpn-connect-win', 'foot-repo-android': 'vpn-connect-android',
-      'foot-copy': 'Dibuat oleh Fauzi Ferdiansyah. Gratis dan open source. Kredensial VPN kamu tidak pernah keluar dari perangkat.'
+      'a-secrets': 'Hanya di perangkatmu, di penyimpanan terlindungi OS (penyimpanan terenkripsi lokal / Keychain di macOS, DPAPI di Windows, penyimpanan privat app di Android). Keduanya dikirim ke OpenVPN lewat socket manajemen lokal, tidak pernah ditulis ke file, log, atau dikirim ke mana pun.',
+      'q-restore': 'Bagaimana kalau internet mati setelah VPN diputus?',
+      'a-restore': 'Buka Pengaturan > Jaringan > Pulihkan koneksi. Di desktop tombol ini menghentikan proses OpenVPN milik app yang tertinggal, menghapus rute VPN, memperbarui adaptor DHCP, membersihkan DNS, dan mengecek internet. Di Android menilai ulang jaringan.',
+
+      'foot-cta-t': 'Siap pindah?',
+      'foot-cta-p': 'Gratis, open source, dua bahasa Inggris dan Indonesia. Unduh versi untuk perangkatmu.',
+      'foot-brand-p': 'Klien OpenVPN SCRV1 + TOTP untuk macOS, Windows, dan Android. Tanpa telemetri, tanpa langganan.',
+      'foot-status': 'macOS 1.0.13 · Windows 1.0.13 · Android 1.15',
+      'foot-get': 'Unduh',
+      'foot-mac': 'macOS (.dmg)',
+      'foot-win': 'Windows (.exe)',
+      'foot-android': 'Android (.apk)',
+      'foot-site': 'Dokumentasi',
+      'foot-src': 'Kode sumber',
+      'foot-copy': 'Dibuat oleh Fauzi Ferdiansyah. Gratis & open source.',
+      'wordband-hint': 'Gerakkan kursor atau klik titik-titiknya'
     }
   };
 
@@ -145,9 +205,11 @@
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false');
     });
-    if (dict['page-title']) document.title = dict['page-title'];
-    var desc = document.querySelector('meta[name="description"]');
-    if (desc && dict['page-description']) desc.setAttribute('content', dict['page-description']);
+    if (document.body.getAttribute('data-page') === 'home') {
+      if (dict['page-title']) document.title = dict['page-title'];
+      var desc = document.querySelector('meta[name="description"]');
+      if (desc && dict['page-description']) desc.setAttribute('content', dict['page-description']);
+    }
     if (typeof renderChangelog === 'function') {
       var pressed = document.querySelector('[data-cl][aria-pressed="true"]');
       if (pressed) renderChangelog(pressed.getAttribute('data-cl'));
@@ -158,14 +220,18 @@
     b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); });
   });
 
-  var burger = document.getElementById('burger'), links = document.getElementById('navlinks');
+  var burger = document.getElementById('burger');
+  var links = document.getElementById('navlinks');
   if (burger && links) {
     burger.addEventListener('click', function () {
       var open = links.classList.toggle('open');
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     links.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () { links.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); });
+      a.addEventListener('click', function () {
+        links.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      });
     });
   }
 

@@ -6,25 +6,45 @@
 <title>Terms — VPN Connect</title>
 <meta name="description" content="Terms of use for VPN Connect: free, open source, provided as is.">
 <link rel="canonical" href="https://fauzi.is-a.dev/vpn-connect/terms.html">
+<meta name="theme-color" content="#0c0704">
 <link rel="icon" type="image/png" href="assets/snail.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body data-page="terms">
 
-<nav class="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="./"><img src="assets/snail.png" alt=""><span>VPN Connect</span></a>
-    <div class="nav-links" id="navlinks">
-      <a href="./" data-i18n="nav-platforms">Download</a>
-      <a href="faq.html" data-i18n="nav-faq">FAQ</a>
-      <a href="https://github.com/FauziFerdiansyah/vpn-connect" rel="noopener">GitHub</a>
-      <span class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="id" aria-pressed="false">ID</button>
-      </span>
+<canvas id="ambient-canvas" aria-hidden="true"></canvas>
+<div class="ambient-veil" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Primary">
+  <div class="nav-shell">
+    <div class="nav-in">
+      <a class="brand" href="./">
+        <img class="brand-mark" src="assets/snail.png" alt="VPN Connect logo" width="30" height="30">
+        <span>VPN Connect</span>
+        <span class="brand-tag">v1.0.13</span>
+      </a>
+      <div class="header-cruise" aria-hidden="true">
+        <span class="header-cruise-snail"><img src="assets/snail.png" alt="" width="19" height="19"></span>
+      </div>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navlinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-links" id="navlinks">
+        <a href="./#platforms" data-i18n="nav-platforms">Download</a>
+        <a href="faq.html" data-i18n="nav-faq">FAQ</a>
+        <a href="privacy.html" data-i18n="nav-privacy">Privacy</a>
+        <a href="terms.html" aria-current="page" data-i18n="nav-terms">Terms</a>
+        <span class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="id" aria-pressed="false">ID</button>
+        </span>
+      </div>
+    </div>
+    <div class="nav-rail" aria-hidden="true">
+      <div class="nav-rail-fill" id="nav-progress"></div>
     </div>
   </div>
 </nav>
@@ -32,7 +52,7 @@
 <main class="wrap doc">
   <div lang-block="en">
     <h1>Terms of use</h1>
-    <p class="updated">Last updated December 2025.</p>
+    <p class="updated">Last updated December 2026.</p>
 
     <h2>The software</h2>
     <p>VPN Connect is free, open-source software: the Android app under GPL-3.0, the macOS and Windows apps and this site under their own licenses in their repositories. The bundled OpenVPN binaries keep their own licenses.</p>
@@ -40,7 +60,7 @@
     <h2>Your responsibilities</h2>
     <ul>
       <li>Only connect to servers you own or are allowed to use.</li>
-      <li>Keep your .vpnc backups and their passphrases safe. A backup holds your whole configuration; whoever opens it can use your account.</li>
+      <li>Keep your <code>.vpnc</code> backups and their passphrases safe. A backup holds your whole configuration; whoever opens it can use your account.</li>
       <li>The emulator relay and backups are local features; use them on networks you trust.</li>
       <li>Self-signed releases are exactly that: download only from this site or the official GitHub releases and verify the app signature or hash if you doubt a copy.</li>
     </ul>
@@ -57,7 +77,7 @@
 
   <div lang-block="id">
     <h1>Ketentuan penggunaan</h1>
-    <p class="updated">Terakhir diperbarui Desember 2025.</p>
+    <p class="updated">Terakhir diperbarui Desember 2026.</p>
 
     <h2>Perangkat lunaknya</h2>
     <p>VPN Connect adalah perangkat lunak gratis dan open source: app Android di bawah GPL-3.0, app macOS dan Windows serta situs ini di bawah lisensinya masing-masing di repositori. Biner OpenVPN yang dibawa tetap memakai lisensinya sendiri.</p>
@@ -65,7 +85,7 @@
     <h2>Tanggung jawabmu</h2>
     <ul>
       <li>Hanya sambungkan ke server yang kamu miliki atau boleh kamu pakai.</li>
-      <li>Jaga cadangan .vpnc dan kata sandinya. Cadangan memuat seluruh konfigurasimu; siapa pun yang membukanya bisa memakai akunmu.</li>
+      <li>Jaga cadangan <code>.vpnc</code> dan kata sandinya. Cadangan memuat seluruh konfigurasimu; siapa pun yang membukanya bisa memakai akunmu.</li>
       <li>Relay emulator dan cadangan adalah fitur lokal; pakai di jaringan yang kamu percaya.</li>
       <li>Rilis bertanda tangan sendiri memang begitu: unduh hanya dari situs ini atau rilis GitHub resmi, dan periksa tanda tangan atau hash app kalau ragu.</li>
     </ul>
@@ -81,17 +101,48 @@
   </div>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <a class="brand" href="./"><img src="assets/snail.png" alt=""><span>VPN Connect</span></a>
-    <div class="foot-col">
-      <b data-i18n="foot-site">Site</b>
-      <a href="faq.html" data-i18n="nav-faq">FAQ</a>
-      <a href="privacy.html" data-i18n="nav-privacy">Privacy</a>
+<footer class="site-footer">
+  <div class="snail-track" aria-hidden="true">
+    <span class="snail-cruiser"><img src="assets/snail.png" alt="" width="26" height="26"></span>
+  </div>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="./"><img class="brand-mark" src="assets/snail.png" alt="" width="30" height="30"><span>VPN Connect</span></a>
+        <p class="foot-brand-copy" data-i18n="foot-brand-p">OpenVPN SCRV1 + TOTP client for macOS, Windows, and Android. Zero telemetry, zero subscriptions.</p>
+      </div>
+      <div class="foot-col">
+        <b data-i18n="foot-get">Download</b>
+        <a href="https://github.com/FauziFerdiansyah/vpn-connect-mac/releases/latest" rel="noopener" data-i18n="foot-mac">macOS (.dmg)</a>
+        <a href="https://github.com/FauziFerdiansyah/vpn-connect-win/releases/latest" rel="noopener" data-i18n="foot-win">Windows (.exe)</a>
+        <a href="https://github.com/FauziFerdiansyah/vpn-connect-android/releases/latest" rel="noopener" data-i18n="foot-android">Android (.apk)</a>
+      </div>
+      <div class="foot-col">
+        <b data-i18n="foot-site">Documentation</b>
+        <a href="./#changelog" data-i18n="nav-changelog">Changelog</a>
+        <a href="faq.html" data-i18n="nav-faq">FAQ</a>
+        <a href="privacy.html" data-i18n="nav-privacy">Privacy</a>
+      </div>
+      <div class="foot-col">
+        <b data-i18n="foot-src">Source code</b>
+        <a href="https://github.com/FauziFerdiansyah/vpn-connect-mac" rel="noopener">vpn-connect-mac</a>
+        <a href="https://github.com/FauziFerdiansyah/vpn-connect-win" rel="noopener">vpn-connect-win</a>
+        <a href="https://github.com/FauziFerdiansyah/vpn-connect-android" rel="noopener">vpn-connect-android</a>
+      </div>
     </div>
+    <div class="foot-meta">
+      <span data-i18n="foot-copy">Built by Fauzi Ferdiansyah. Free &amp; open source.</span>
+      <span class="foot-hint" data-i18n="wordband-hint">Move cursor or click through the dots</span>
+    </div>
+  </div>
+  <div class="wordband" data-wordmark-band data-wordmark="VPN Connect" data-font='"Bricolage Grotesque","Plus Jakarta Sans",sans-serif' data-weight="800" data-ink="#f7efe2" data-warm="#f59e0b" data-crop="0.14" aria-label="VPN Connect">
+    <canvas aria-hidden="true"></canvas>
   </div>
 </footer>
 
+<script src="assets/ambient.js"></script>
+<script src="assets/motion.js"></script>
+<script src="assets/wordmark.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>
