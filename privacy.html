@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — VPN Connect</title>
+<meta name="description" content="VPN Connect privacy policy: what stays on your device, what leaves it, and what this site collects.">
+<link rel="canonical" href="https://fauzi.is-a.dev/vpn-connect/privacy.html">
+<link rel="icon" type="image/png" href="assets/snail.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./"><img src="assets/snail.png" alt=""><span>VPN Connect</span></a>
+    <div class="nav-links" id="navlinks">
+      <a href="./" data-i18n="nav-platforms">Download</a>
+      <a href="faq.html" data-i18n="nav-faq">FAQ</a>
+      <a href="https://github.com/FauziFerdiansyah/vpn-connect" rel="noopener">GitHub</a>
+      <span class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="id" aria-pressed="false">ID</button>
+      </span>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap doc">
+  <div lang-block="en">
+    <h1>Privacy</h1>
+    <p class="updated">Last updated December 2025.</p>
+    <p>VPN Connect is a personal VPN client. There is no account, no analytics, no crash reporting, no ads, and nothing is sent to the developer. This page lists everything the apps and this site do with data.</p>
+
+    <h2>What stays on your device</h2>
+    <ul>
+      <li><b>Server, account, and TOTP seed.</b> Stored in OS-protected storage: the Keychain on macOS, DPAPI on Windows, private app storage on Android. They reach OpenVPN over its local management socket and are never written to a file, a log, or sent anywhere.</li>
+      <li><b>Your .ovpn profile.</b> Kept in the app's own folder and used only to build the OpenVPN config.</li>
+      <li><b>Settings and the session log.</b> Preferences and the in-app log live on the device. The log is in-memory and leaves only if you copy it out yourself.</li>
+      <li><b>App exclusions.</b> The list of packages you exclude on Android is a local preference; the app itself is always excluded so it can keep updating.</li>
+    </ul>
+
+    <h2>What leaves your device</h2>
+    <ul>
+      <li><b>The tunnel itself.</b> Once connected, your traffic goes to your own VPN server, which is the point of the app. We run no servers of our own.</li>
+      <li><b>Update checks.</b> The apps fetch a small <code>latest.json</code> manifest and the release asset from GitHub. GitHub sees the request like any download and logs the address.</li>
+      <li><b>Connectivity probes.</b> "Restore internet" asks the OS connectivity endpoint (Apple's captive page, Microsoft's connect test, or Android's generate_204) whether the internet answers. Those are Apple's, Microsoft's, and Google's endpoints, not ours.</li>
+      <li><b>The emulator relay, only while on.</b> Settings &gt; Network &gt; "Share the VPN with emulators" opens a local HTTP proxy on your machine. Anything on your local network can reach it while it is on; turn it off when done.</li>
+      <li><b>.vpnc backups, only if you export.</b> An export is a file you create yourself and keep wherever you like. It is AES-256 encrypted with your passphrase; nobody can read it without that passphrase.</li>
+    </ul>
+
+    <h2>This website</h2>
+    <ul>
+      <li>Static pages on GitHub Pages: no cookies, no trackers, no analytics.</li>
+      <li>Fonts load from Google Fonts; Google sees the font request.</li>
+      <li>Your language choice is stored in your browser's local storage only.</li>
+      <li>GitHub logs page visits and release downloads under its own privacy policy.</li>
+    </ul>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the change ships in the app repositories' commit history and on this page.</p>
+  </div>
+
+  <div lang-block="id">
+    <h1>Privasi</h1>
+    <p class="updated">Terakhir diperbarui Desember 2025.</p>
+    <p>VPN Connect adalah klien VPN pribadi. Tidak ada akun, tidak ada analitik, tidak ada pelaporan crash, tidak ada iklan, dan tidak ada yang dikirim ke pembuat. Halaman ini memuat semua yang dilakukan app dan situs ini dengan data.</p>
+
+    <h2>Yang tetap di perangkatmu</h2>
+    <ul>
+      <li><b>Server, akun, dan seed TOTP.</b> Disimpan di penyimpanan yang dilindungi OS: Keychain di macOS, DPAPI di Windows, penyimpanan privat app di Android. Mereka diserahkan ke OpenVPN lewat socket manajemen lokal dan tidak pernah ditulis ke berkas, log, atau dikirim ke mana pun.</li>
+      <li><b>Profil .ovpn kamu.</b> Disimpan di folder milik app dan hanya dipakai untuk membangun konfigurasi OpenVPN.</li>
+      <li><b>Pengaturan dan log sesi.</b> Preferensi dan log dalam app ada di perangkat. Log tersimpan di memori dan hanya keluar kalau kamu menyalinnya sendiri.</li>
+      <li><b>Pengecualian aplikasi.</b> Daftar paket yang kamu kecualikan di Android adalah preferensi lokal; app-nya sendiri selalu dikecualikan agar tetap bisa update.</li>
+    </ul>
+
+    <h2>Yang keluar dari perangkatmu</h2>
+    <ul>
+      <li><b>Tunnel-nya sendiri.</b> Saat tersambung, trafikmu menuju server VPN milikmu, dan memang itu tujuan app ini. Kami tidak menjalankan server apa pun.</li>
+      <li><b>Pengecekan update.</b> App mengambil manifest kecil <code>latest.json</code> dan aset rilis dari GitHub. GitHub melihat permintaan itu seperti unduhan biasa dan mencatat alamatnya.</li>
+      <li><b>Uji konektivitas.</b> "Pulihkan koneksi" bertanya ke endpoint konektivitas OS (halaman captive Apple, connect test Microsoft, atau generate_204 Android) apakah internet menjawab. Itu endpoint milik Apple, Microsoft, dan Google, bukan milik kami.</li>
+      <li><b>Relay emulator, hanya selama aktif.</b> Pengaturan &gt; Jaringan &gt; "Bagikan VPN ke emulator" membuka proxy HTTP lokal di komputermu. Apa pun di jaringan lokalmu bisa menjangkaunya selama aktif; matikan setelah selesai.</li>
+      <li><b>Cadangan .vpnc, hanya kalau kamu ekspor.</b> Ekspor adalah berkas yang kamu buat sendiri dan simpan di mana pun kamu mau. Isinya terenkripsi AES-256 dengan kata sandimu; tidak ada yang bisa membacanya tanpa kata sandi itu.</li>
+    </ul>
+
+    <h2>Situs ini</h2>
+    <ul>
+      <li>Halaman statis di GitHub Pages: tanpa cookie, tanpa pelacak, tanpa analitik.</li>
+      <li>Font dimuat dari Google Fonts; Google melihat permintaan font itu.</li>
+      <li>Pilihan bahasa disimpan di penyimpanan lokal browser kamu saja.</li>
+      <li>GitHub mencatat kunjungan halaman dan unduhan rilis di bawah kebijakan privasinya sendiri.</li>
+    </ul>
+
+    <h2>Perubahan</h2>
+    <p>Kalau kebijakan ini berubah, perubahannya masuk ke riwayat commit repo app dan ke halaman ini.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="./"><img src="assets/snail.png" alt=""><span>VPN Connect</span></a>
+    <div class="foot-col">
+      <b data-i18n="foot-site">Site</b>
+      <a href="faq.html" data-i18n="nav-faq">FAQ</a>
+      <a href="terms.html" data-i18n="nav-terms">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

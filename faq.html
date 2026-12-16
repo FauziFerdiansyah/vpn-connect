@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ — VPN Connect</title>
+<meta name="description" content="VPN Connect FAQ: emulator coverage, UDP vs TCP, stuck updates, restoring the internet after a drop, encrypted backups, and where your credentials live.">
+<link rel="canonical" href="https://fauzi.is-a.dev/vpn-connect/faq.html">
+<link rel="icon" type="image/png" href="assets/snail.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./"><img src="assets/snail.png" alt=""><span>VPN Connect</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-links" id="navlinks">
+      <a href="./#platforms" data-i18n="nav-platforms">Download</a>
+      <a href="./#changelog" data-i18n="nav-changelog">Changelog</a>
+      <a href="faq.html" data-i18n="nav-faq">FAQ</a>
+      <a href="https://github.com/FauziFerdiansyah/vpn-connect" rel="noopener">GitHub</a>
+      <span class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="id" aria-pressed="false">ID</button>
+      </span>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap doc">
+  <h1>FAQ</h1>
+  <p class="updated"><span lang-block="en">Answers for the Mac, Windows, and Android apps.</span><span lang-block="id">Jawaban untuk app Mac, Windows, dan Android.</span></p>
+
+  <div lang-block="en">
+    <details class="card" open>
+      <summary>Does the VPN cover an Android emulator on my PC or Mac?</summary>
+      <div class="a">
+        <p>It depends on how the emulator networks. Two cases:</p>
+        <p><b>NAT through the host</b> (Android Studio emulator, LDPlayer in NAT mode): the emulator's traffic leaves through your computer anyway, so it already goes through the VPN.</p>
+        <p><b>Bridged or virtual-switch</b> (MuMu, WSA, BlueStacks 5 Hyper-V, Parallels in bridged mode): the emulator sits beside your computer on the network and bypasses its routing table entirely, so no desktop VPN can see its traffic.</p>
+        <p>For that second case, open <b>Settings &gt; Network &gt; Share the VPN with emulators</b> (Mac and Windows). The app starts a small HTTP proxy, shows the address and port (8866) to enter in the emulator's proxy settings, and the emulator's traffic then goes through the host and into the tunnel. Turn it off again when you are done, since anyone on the same network can use it while it is on.</p>
+        <p>On Windows, the first time you enable it the firewall may ask for approval once.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary>UDP or TCP, which should I pick?</summary>
+      <div class="a">
+        <p>Match it to your profile and server. If the <code>remote</code> line in your .ovpn says <code>proto udp</code>, pick UDP; if it says tcp, pick TCP. UDP is usually faster and is the OpenVPN default; TCP survives networks that block or throttle UDP.</p>
+        <p>When you pick a profile file, the app reads its first <code>remote</code> line and fills the server, port, and protocol for you, so normally you never touch this.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary>Where do my password and TOTP seed live?</summary>
+      <div class="a"><p>On your device only, in OS-protected storage: the Keychain on macOS, DPAPI on Windows, private app storage on Android. They are handed to OpenVPN over its management socket and never written to a file, a log, or sent anywhere. They are only inside a .vpnc backup if you export one yourself, locked with your own passphrase.</p></div>
+    </details>
+    <details class="card">
+      <summary>The app sat on "Preparing" or "Disconnecting" forever (Windows).</summary>
+      <div class="a"><p>That was a real bug fixed in 1.0.10: on some PCs Windows refuses the process watch, and the connect or disconnect sequence stopped halfway. Update to the latest release. If it still happens, open Settings &gt; Log, copy the log, and send it over.</p></div>
+    </details>
+    <details class="card">
+      <summary>The internet stopped working after I disconnected the VPN.</summary>
+      <div class="a"><p>Open Settings &gt; Network &gt; <b>Restore internet</b> ("Pulihkan koneksi"). It stops a leftover OpenVPN, removes the routes the VPN added, renews the Wi-Fi or Ethernet address where DHCP is used, and flushes the DNS cache. On desktop it asks for admin approval once. On Android it re-validates the network and tells you if it answers; if not, toggle airplane mode.</p></div>
+    </details>
+    <details class="card">
+      <summary>How do I move my setup to a new device?</summary>
+      <div class="a"><p>Settings &gt; Backup &gt; Export writes an encrypted .vpnc file locked with a passphrase you choose (8+ characters). On the new device, Settings &gt; Backup &gt; Import and enter the same passphrase. The file carries the server, port, protocol, account, TOTP seed, profile, and preferences, and the same format opens on all three platforms.</p></div>
+    </details>
+    <details class="card">
+      <summary>macOS says the app cannot be verified. Windows shows SmartScreen.</summary>
+      <div class="a"><p>Expected on first open: the apps are self-signed, not notarized by Apple or Microsoft. On macOS, open System Settings &gt; Privacy &amp; Security and click "Open Anyway" once. On Windows, click "More info" then "Run anyway" once. Only download from this site or the official GitHub releases.</p></div>
+    </details>
+    <details class="card">
+      <summary>How do updates work?</summary>
+      <div class="a"><p>The app checks the latest release on GitHub. When one is newer it offers to update; the first time you confirm, it downloads the asset, verifies its SHA-256 (and the app signature on macOS), installs it, and reopens with a "what changed" popup. On Windows the installer needs one UAC approval. On Android you confirm in the update popup and Android's installer takes it from there.</p></div>
+    </details>
+    <details class="card">
+      <summary>Which Android version do I need? Which CPUs?</summary>
+      <div class="a"><p>Android 12 or newer, on an arm64 phone (almost every phone since 2021). The OpenVPN binary bundled in the APK is arm64-only.</p></div>
+    </details>
+    <details class="card">
+      <summary>Do I need a VPN subscription?</summary>
+      <div class="a"><p>VPN Connect is a client for your own OpenVPN server or profile. You need a server you control that accepts username/password plus TOTP (the SCRV1 flow). The app ships with no server defaults.</p></div>
+    </details>
+  </div>
+
+  <div lang-block="id">
+    <details class="card" open>
+      <summary>Apakah VPN menjangkau emulator Android di PC atau Mac saya?</summary>
+      <div class="a">
+        <p>Tergantung cara emulator berjejaring. Dua kasus:</p>
+        <p><b>NAT lewat host</b> (emulator Android Studio, LDPlayer mode NAT): trafik emulator memang keluar lewat komputer, jadi sudah ikut VPN.</p>
+        <p><b>Bridged atau virtual switch</b> (MuMu, WSA, BlueStacks 5 Hyper-V, Parallels mode bridged): emulator berdiri sejajar dengan komputer di jaringan dan melewati tabel routing-nya sepenuhnya, jadi VPN desktop mana pun tidak bisa melihat trafiknya.</p>
+        <p>Untuk kasus kedua, buka <b>Pengaturan &gt; Jaringan &gt; Bagikan VPN ke emulator</b> (Mac dan Windows). App menjalankan proxy HTTP kecil, menampilkan alamat dan port (8866) untuk diisi di pengaturan proxy emulator, dan trafik emulator lalu keluar lewat host dan masuk tunnel. Matikan lagi setelah selesai, karena selama aktif siapa pun di jaringan yang sama bisa memakainya.</p>
+        <p>Di Windows, pertama kali dinyalakan firewall mungkin meminta izin sekali.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary>UDP atau TCP, mana yang harus dipilih?</summary>
+      <div class="a">
+        <p>Samakan dengan profil dan server kamu. Kalau baris <code>remote</code> di .ovpn tertulis <code>proto udp</code>, pilih UDP; kalau tcp, pilih TCP. UDP biasanya lebih cepat dan menjadi bawaan OpenVPN; TCP lebih tembus di jaringan yang memblokir atau membatasi UDP.</p>
+        <p>Saat kamu memilih berkas profil, app membaca baris <code>remote</code> pertamanya dan mengisi server, port, serta protokol untukmu, jadi biasanya tidak perlu disentuh.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary>Di mana password dan seed TOTP saya disimpan?</summary>
+      <div class="a"><p>Hanya di perangkatmu, di penyimpanan yang dilindungi OS: Keychain di macOS, DPAPI di Windows, penyimpanan privat app di Android. Keduanya diserahkan ke OpenVPN lewat socket manajemen dan tidak pernah ditulis ke berkas, log, atau dikirim ke mana pun. Mereka hanya ada di cadangan .vpnc kalau kamu mengekspornya sendiri, terkunci kata sandi buatanmu.</p></div>
+    </details>
+    <details class="card">
+      <summary>App tertahan di "Menyiapkan" atau "Memutuskan" selamanya (Windows).</summary>
+      <div class="a"><p>Itu bug sungguhan yang diperbaiki di 1.0.10: di sebagian PC, Windows menolak pengawas proses dan urutan koneksi atau pemutusan berhenti di tengah. Perbarui ke rilis terbaru. Kalau masih terjadi, buka Pengaturan &gt; Log, salin log-nya, dan kirimkan.</p></div>
+    </details>
+    <details class="card">
+      <summary>Internet mati setelah VPN diputus.</summary>
+      <div class="a"><p>Buka Pengaturan &gt; Jaringan &gt; <b>Pulihkan koneksi</b>. Tombol ini menghentikan OpenVPN yang tertinggal, menghapus rute yang ditambahkan VPN, memperbarui alamat Wi-Fi atau Ethernet yang memakai DHCP, dan membersihkan cache DNS. Di desktop meminta izin admin sekali. Di Android menilai ulang jaringan dan memberi tahu apakah internet menjawab; kalau tidak, coba mode pesawat.</p></div>
+    </details>
+    <details class="card">
+      <summary>Bagaimana memindahkan pengaturan ke perangkat baru?</summary>
+      <div class="a"><p>Pengaturan &gt; Cadangan &gt; Ekspor menulis berkas .vpnc terenkripsi yang dikunci kata sandi pilihanmu (minimal 8 karakter). Di perangkat baru, Pengaturan &gt; Cadangan &gt; Impor dan masukkan kata sandi yang sama. Berkasnya membawa server, port, protokol, akun, seed TOTP, profil, dan preferensi, dan format yang sama terbuka di ketiga platform.</p></div>
+    </details>
+    <details class="card">
+      <summary>macOS bilang app tidak bisa diverifikasi. Windows menampilkan SmartScreen.</summary>
+      <div class="a"><p>Wajar saat pertama dibuka: app ditandatangani sendiri, tidak dinotarisasi Apple atau Microsoft. Di macOS, buka Pengaturan Sistem &gt; Privasi &amp; Keamanan lalu klik "Tetap Buka" sekali. Di Windows, klik "More info" lalu "Run anyway" sekali. Unduh hanya dari situs ini atau rilis GitHub resmi.</p></div>
+    </details>
+    <details class="card">
+      <summary>Bagaimana cara kerja update?</summary>
+      <div class="a"><p>App mengecek rilis terbaru di GitHub. Kalau ada yang lebih baru, app menawarkannya; setelah kamu konfirmasi, app mengunduh asetnya, memeriksa SHA-256-nya (dan tanda tangan app di macOS), memasangnya, dan terbuka lagi dengan popup "yang baru". Di Windows installer meminta satu persetujuan UAC. Di Android kamu konfirmasi di popup update lalu installer Android melanjutkannya.</p></div>
+    </details>
+    <details class="card">
+      <summary>Butuh Android versi berapa? CPU apa?</summary>
+      <div class="a"><p>Android 12 atau lebih baru, di HP arm64 (hampir semua HP sejak 2021). Biner OpenVPN yang dibawa APK hanya untuk arm64.</p></div>
+    </details>
+    <details class="card">
+      <summary>Apakah saya butuh langganan VPN?</summary>
+      <div class="a"><p>VPN Connect adalah klien untuk server OpenVPN atau profil milikmu sendiri. Kamu butuh server yang kamu kuasai yang menerima username/password plus TOTP (alur SCRV1). App tidak membawa bawaan server apa pun.</p></div>
+    </details>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="./"><img src="assets/snail.png" alt=""><span>VPN Connect</span></a>
+    <div class="foot-col">
+      <b data-i18n="foot-site">Site</b>
+      <a href="./#changelog" data-i18n="nav-changelog">Changelog</a>
+      <a href="privacy.html" data-i18n="nav-privacy">Privacy</a>
+      <a href="terms.html" data-i18n="nav-terms">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

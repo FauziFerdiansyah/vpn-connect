@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fauzi.is-a.dev/vpn-connect/sitemap.xml

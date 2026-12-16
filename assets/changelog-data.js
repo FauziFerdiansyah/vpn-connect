@@ -1,0 +1,57 @@
+/* Changelog data for the site, mirroring what each app embeds in its Settings page. */
+var CHANGELOG = {
+  mac: {
+    repo: 'https://github.com/FauziFerdiansyah/vpn-connect-mac/releases',
+    entries: [
+      { v: '1.0.12', en: ['A Changelog section at the bottom of Settings opens this history as a popup'], id: ['Bagian Catatan perubahan di paling bawah Pengaturan membuka riwayat ini sebagai popup'] },
+      { v: '1.0.11', en: ['Backup, update, and post-update popups share one card style', 'Settings > Network > "Restore internet" cleans up the connection after a VPN drop', 'Every Settings section now follows the language change right away', 'The main README is now in English'], id: ['Popup cadangan, pembaruan, dan selesai diperbarui memakai satu gaya kartu', 'Pengaturan > Jaringan > "Pulihkan koneksi" membersihkan koneksi setelah VPN terputus', 'Semua bagian Pengaturan kini langsung mengikuti pergantian bahasa', 'README utama sekarang bahasa Inggris'] },
+      { v: '1.0.10', en: ['Choosing an .ovpn profile fills the server, port, and protocol automatically', 'OpenVPN now starts from the profile folder, so profiles that reference files next to them work', 'The app no longer asks for the Keychain password when it opens'], id: ['Memilih profil .ovpn mengisi server, port, dan protokol otomatis', 'OpenVPN kini dijalankan dari folder profil, jadi profil yang merujuk berkas di sebelahnya ikut terbaca', 'App tidak lagi meminta password Keychain saat dibuka'] },
+      { v: '1.0.9', en: ['Section titles and buttons have icons; no more text symbols or trailing dots', 'The update check now reads latest.json from the release, so it no longer hits GitHub\'s rate limit', 'Backup popup matches the update popup and animates while working'], id: ['Judul bagian dan tombol punya ikon; tidak ada lagi simbol teks atau titik-titik', 'Pengecekan update kini membaca latest.json dari rilis, jadi tidak kena batas GitHub', 'Popup cadangan menyamai popup update dan beranimasi saat bekerja'] },
+      { v: '1.0.7', en: ['The "Update complete" popup now appears in the middle of the screen after an update, even when the panel is closed', 'Log search: matching lines are counted; the Copy button copies only the results', 'Backup passphrase is a single field with a show button'], id: ['Popup "Berhasil diperbarui" kini muncul di tengah layar setelah update, meski panel tertutup', 'Cari di log: baris yang cocok dihitung; tombol Salin hanya menyalin hasilnya', 'Kata sandi cadangan satu kolom dengan tombol tampilkan'] },
+      { v: '1.0.6', en: ['Encrypted .vpnc backups: export the whole setup to move Macs, and import it on Windows too', 'Password and TOTP seed moved out of the Keychain, so the app no longer asks for the login password'], id: ['Cadangan terenkripsi .vpnc: ekspor seluruh pengaturan untuk pindah Mac, dan impor juga di Windows', 'Password dan seed TOTP pindah dari Keychain, jadi app tidak lagi meminta password login'] },
+      { v: '1.0.5', en: ['Releases are now signed with the "VPN Connect Release" certificate, with no email address in it'], id: ['Rilis kini ditandatangani sertifikat "VPN Connect Release", tanpa alamat email di dalamnya'] },
+      { v: '1.0.4', en: ['After an update the app shows what changed, in the app\'s language'], id: ['Setelah update app menampilkan yang berubah, dalam bahasa aplikasi'] },
+      { v: '1.0.3', en: ['In-app updates: check, download, verify, and install without leaving the app; the VPN reconnects afterwards', 'Update progress bar with percentage, verification, and install states', 'Settings scrolls smoothly at high refresh rates'], id: ['Pembaruan dari dalam app: cek, unduh, periksa, dan pasang tanpa keluar app; VPN tersambung lagi setelahnya', 'Bar progres update dengan persentase, pemeriksaan, dan status pemasangan', 'Pengaturan menggulir mulus di layar refresh tinggi'] }
+    ]
+  },
+  win: {
+    repo: 'https://github.com/FauziFerdiansyah/vpn-connect-win/releases',
+    entries: [
+      { v: '1.0.12', en: ['A Changelog section at the bottom of Settings opens this history as a popup'], id: ['Bagian Catatan perubahan di paling bawah Pengaturan membuka riwayat ini sebagai popup'] },
+      { v: '1.0.11', en: ['Backup, update, and post-update popups share one card style', 'Settings > Network > "Restore internet" cleans up the connection after a VPN drop', 'The main README is now in English'], id: ['Popup cadangan, pembaruan, dan selesai diperbarui memakai satu gaya kartu', 'Pengaturan > Jaringan > "Pulihkan koneksi" membersihkan koneksi setelah VPN terputus', 'README utama sekarang bahasa Inggris'] },
+      { v: '1.0.10', en: ['Choosing an .ovpn profile fills the server, port, and protocol automatically', 'Fixed the app getting stuck in "Preparing" or "Disconnecting" on some PCs'], id: ['Memilih profil .ovpn mengisi server, port, dan protokol otomatis', 'Memperbaiki app yang tertahan di "Menyiapkan" atau "Memutuskan" di sebagian PC'] },
+      { v: '1.0.9', en: ['Section titles and buttons have icons; no more text symbols or trailing dots', 'The update check now reads latest.json from the release, so it no longer hits GitHub\'s rate limit', 'Backup popup matches the update popup and animates while working'], id: ['Judul bagian dan tombol punya ikon; tidak ada lagi simbol teks atau titik-titik', 'Pengecekan update kini membaca latest.json dari rilis, jadi tidak kena batas GitHub', 'Popup cadangan menyamai popup update dan beranimasi saat bekerja'] },
+      { v: '1.0.7', en: ['The "Update complete" popup appears in the middle of the screen after an update', 'Log search: matching lines are counted; the Copy button copies only the results', 'Backup passphrase is a single field with a show button'], id: ['Popup "Berhasil diperbarui" muncul di tengah layar setelah update', 'Cari di log: baris yang cocok dihitung; tombol Salin hanya menyalin hasilnya', 'Kata sandi cadangan satu kolom dengan tombol tampilkan'] },
+      { v: '1.0.6', en: ['Encrypted .vpnc backups: export the whole setup to move PCs, and import it on Mac too'], id: ['Cadangan terenkripsi .vpnc: ekspor seluruh pengaturan untuk pindah PC, dan impor juga di Mac'] },
+      { v: '1.0.4', en: ['After an update the app shows what changed, in the app\'s language'], id: ['Setelah update app menampilkan yang berubah, dalam bahasa aplikasi'] },
+      { v: '1.0.3', en: ['In-app updates: check, download, verify, and install without leaving the app', 'Update progress bar with percentage, verification, and install states'], id: ['Pembaruan dari dalam app: cek, unduh, periksa, dan pasang tanpa keluar app', 'Bar progres update dengan persentase, pemeriksaan, dan status pemasangan'] }
+    ]
+  },
+  android: {
+    repo: 'https://github.com/FauziFerdiansyah/vpn-connect-android/releases',
+    entries: [
+      { v: '1.14', en: ['App exclusions: checked apps bypass the VPN and use the normal connection, like split tunneling', 'A Changelog section at the bottom of Settings opens this history as a popup'], id: ['Pengecualian aplikasi: aplikasi yang dicentang melewati VPN dan memakai koneksi biasa, seperti split tunneling', 'Bagian Catatan perubahan di paling bawah Pengaturan membuka riwayat ini sebagai popup'] },
+      { v: '1.13', en: ['The update, "Updated", and backup popups share one card style with the Mac and Windows apps', 'Settings > Network > "Restore internet" re-validates the network and confirms the internet answers', 'The main README is now in English'], id: ['Popup pembaruan, "Berhasil diperbarui", dan cadangan memakai satu gaya seperti app Mac dan Windows', 'Pengaturan > Jaringan > "Pulihkan koneksi" menilai ulang jaringan dan memastikan internet menjawab', 'README utama sekarang bahasa Inggris'] },
+      { v: '1.12', en: ['The "Update complete" popup appears once after an update and shows what changed, in the app\'s language'], id: ['Popup "Berhasil diperbarui" muncul sekali setelah pembaruan dan menampilkan yang baru, dalam bahasa aplikasi'] },
+      { v: '1.11', en: ['Encrypted .vpnc backups: export and import the whole setup to move phones; opens in VPN Connect on Mac and Windows too', 'Backup popup with a single passphrase field, a show/hide button, and animation while working'], id: ['Cadangan terenkripsi .vpnc: ekspor dan impor seluruh pengaturan untuk pindah HP; bisa dibuka VPN Connect di Mac dan Windows juga', 'Popup cadangan dengan satu kolom kata sandi, tombol tampilkan, dan animasi saat bekerja'] },
+      { v: '1.10', en: ['Log search: matching lines are highlighted and counted', 'The Copy button copies only the search results'], id: ['Cari di log: baris yang cocok disorot dan jumlahnya ditampilkan', 'Tombol Salin hanya menyalin hasil pencarian'] },
+      { v: '1.9', en: ['In-app updates: a popup announces a new version, then one tap downloads and installs it', 'Animated turbo snail logo while the VPN is connected'], id: ['Pembaruan dari dalam aplikasi: popup memberi tahu saat ada versi baru, lalu satu ketukan untuk mengunduh dan memasang', 'Logo siput turbo beranimasi saat VPN terhubung'] }
+    ]
+  }
+};
+
+/* Renders one platform's entries into #cl-list, in the site language. */
+function renderChangelog(platform) {
+  var data = CHANGELOG[platform];
+  var host = document.getElementById('cl-list');
+  if (!data || !host) return;
+  var lang = window.siteLang ? window.siteLang() : 'en';
+  var html = '';
+  data.entries.forEach(function (e) {
+    var lines = lang === 'id' ? e.id : e.en;
+    html += '<div class="cl-rel"><h3><span class="v">v' + e.v + '</span><a href="' + data.repo + '/tag/v' + e.v + '" rel="noopener">' + (lang === 'id' ? 'rilis' : 'release') + '</a></h3><ul>';
+    lines.forEach(function (l) { html += '<li>' + l + '</li>'; });
+    html += '</ul></div>';
+  });
+  host.innerHTML = html;
+}
