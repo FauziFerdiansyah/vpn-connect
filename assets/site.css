@@ -1261,7 +1261,9 @@ html[lang="id"] .doc-stack[lang-block="id"] { display: flex; flex-direction: col
 }
 
 @media (max-width: 720px) {
-  .wrap { padding: 0 18px; }
+  .wrap { padding-left: 18px; padding-right: 18px; }
+  .doc { padding-top: 28px; padding-bottom: 64px; }
+  .doc-hero { padding: 24px 22px; }
 
   .spec-strip { grid-template-columns: 1fr; gap: 12px; }
   .section { padding: 60px 0; }
