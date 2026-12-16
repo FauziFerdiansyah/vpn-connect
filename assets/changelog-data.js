@@ -3,6 +3,7 @@ var CHANGELOG = {
   mac: {
     repo: 'https://github.com/FauziFerdiansyah/vpn-connect-mac/releases',
     entries: [
+      { v: '1.0.17', en: ['Optional Touch ID or password check before the VPN connects, from Settings > Behavior'], id: ['Opsi verifikasi Touch ID atau password sebelum VPN tersambung, di Pengaturan > Perilaku'] },
       { v: '1.0.16', en: ['Settings scrolls smoothly again while the VPN is connected; the ambient drift runs at a lighter frame rate', 'The check button now only shows when it can actually run'], id: ['Pengaturan kembali gulir halus saat VPN tersambung; animasi latar berjalan lebih ringan', 'Tombol cek update kini hanya tampil saat bisa dipakai'] },
       { v: '1.0.15', en: ['Language and Protocol pickers in Settings now keep readable text on the light theme', 'The Settings backdrop animates like the main panel while the VPN is connected', 'When an update is available, only "Update now" is shown; "Check for updates" comes back after it is installed or a newer release appears'], id: ['Pilih Bahasa dan Protokol di Pengaturan kini selalu terbaca di tema terang', 'Latar Pengaturan ikut bergerak seperti panel utama saat VPN tersambung', 'Saat ada versi baru hanya "Perbarui sekarang" yang tampil; "Cek update" kembali setelah terpasang atau ada rilis lebih baru'] },
       { v: '1.0.14', en: ['Switching themes in Settings now applies smoothly right away without needing to leave the window', 'Settings section cards are now clearly visible glass panels with larger titles and icons'], id: ['Ganti tema di Pengaturan kini langsung berubah mulus tanpa perlu pindah jendela dulu', 'Kartu setiap bagian Pengaturan kini terlihat jelas sebagai panel kaca dengan judul dan ikon lebih besar'] },
@@ -21,6 +22,7 @@ var CHANGELOG = {
   win: {
     repo: 'https://github.com/FauziFerdiansyah/vpn-connect-win/releases',
     entries: [
+      { v: '1.1.0', en: ['Optional Windows Hello lock: connecting can ask for your face, fingerprint, or Windows PIN first', 'The app now runs on modern .NET 8, so Windows 10 or newer is required'], id: ['Kunci Windows Hello opsional: menyambung bisa meminta wajah, sidik jari, atau PIN Windows dulu', 'App kini berjalan di .NET 8 modern, jadi butuh Windows 10 atau lebih baru'] },
       { v: '1.0.16', en: ['Settings scrolls smoothly again while the VPN is connected; the ambient drift repaints at a lighter rate', 'The check button now only shows when it can actually run'], id: ['Pengaturan kembali gulir halus saat VPN tersambung; animasi latar digambar ulang lebih ringan', 'Tombol cek update kini hanya tampil saat bisa dipakai'] },
       { v: '1.0.15', en: ['The Settings backdrop animates like the tray panel while the VPN is connected', 'When an update is available, only "Update now" is shown; "Check for updates" comes back after it is installed or a newer release appears'], id: ['Latar Pengaturan ikut bergerak seperti panel tray saat VPN tersambung', 'Saat ada versi baru hanya "Perbarui sekarang" yang tampil; "Cek update" kembali setelah terpasang atau ada rilis lebih baru'] },
       { v: '1.0.14', en: ['Switching themes now refreshes the backdrop right away with a smooth transition', 'Settings section cards are more clearly visible with larger titles and icons'], id: ['Ganti tema kini langsung memperbarui latar dengan transisi mulus', 'Kartu bagian Pengaturan kini terlihat lebih jelas dengan judul dan ikon lebih besar'] },
@@ -38,6 +40,7 @@ var CHANGELOG = {
   android: {
     repo: 'https://github.com/FauziFerdiansyah/vpn-connect-android/releases',
     entries: [
+      { v: '1.19', en: ['Optional fingerprint or PIN check before the VPN connects'], id: ['Opsi verifikasi sidik jari atau PIN sebelum VPN tersambung'] },
       { v: '1.18', en: ['Settings scrolling is smoother while the VPN is connected'], id: ['Gulir Pengaturan lebih halus saat VPN tersambung'] },
       { v: '1.17', en: ['The Settings backdrop animates like the main screen while the VPN is connected'], id: ['Latar Pengaturan ikut bergerak seperti layar utama saat VPN tersambung'] },
       { v: '1.16', en: ['Smooth animated color transitions when switching between Light, Dark, and Auto themes', 'Settings section cards are more clearly visible with larger titles and accent icons'], id: ['Transisi warna mulus saat mengganti tema Terang, Gelap, dan Auto', 'Kartu bagian Pengaturan lebih jelas terlihat dengan judul lebih besar dan ikon aksen'] },
@@ -51,6 +54,42 @@ var CHANGELOG = {
     ]
   }
 };
+
+/* Changelog mirrors GitHub Releases live so it never needs a manual edit; the embedded data above is the
+   offline/rate-limit fallback. Live release notes already carry both languages, so they render as-is. */
+var clLive = {};
+var clEsc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+
+function fetchChangelog(platform) {
+  var data = CHANGELOG[platform];
+  if (!data || clLive[platform] || !window.fetch) return;
+  var repo = (data.repo.match(/github\.com\/([^/]+\/[^/]+)/) || [])[1];
+  if (!repo) return;
+  clLive[platform] = 'pending';
+  fetch('https://api.github.com/repos/' + repo + '/releases?per_page=8', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rs) {
+      if (!rs || !rs.length) { clLive[platform] = null; return; }
+      var entries = rs.map(function (rel) {
+        return {
+          v: (rel.tag_name || '').replace(/^v/, ''),
+          lines: (rel.body || '').split(/\r?\n/)
+            .map(function (l) { return l.replace(/^[-*]\s+/, '').trim(); })
+            .filter(Boolean).map(clEsc),
+        };
+      }).filter(function (e) { return e.v && e.lines.length; });
+      if (!entries.length) { clLive[platform] = null; return; }
+      var liveVers = {};
+      entries.forEach(function (e) { liveVers[e.v] = 1; });
+      data.entries = entries
+        .map(function (e) { return { v: e.v, en: e.lines, id: e.lines }; })
+        .concat(data.entries.filter(function (e) { return !liveVers[e.v]; }));
+      clLive[platform] = 'live';
+      var pressed = document.querySelector('[data-cl][aria-pressed="true"]');
+      if (pressed && pressed.getAttribute('data-cl') === platform) renderChangelog(platform);
+    })
+    .catch(function () { clLive[platform] = null; });
+}
 
 /* Renders one platform's entries into #cl-list, in the site language. Older releases stay folded until asked for. */
 var CL_VISIBLE = 3;
@@ -77,6 +116,7 @@ function renderChangelog(platform) {
     html += '<button type="button" class="cl-more" aria-expanded="' + open + '">' + label + '</button>';
   }
   host.innerHTML = html;
+  fetchChangelog(platform);
   var more = host.querySelector('.cl-more');
   if (more) more.addEventListener('click', function () {
     clExpanded[platform] = !open;
