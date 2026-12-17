@@ -408,11 +408,15 @@ code {
   margin-bottom: 34px;
 }
 .alt-os a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--ink-dim);
   border-bottom: 1px solid var(--edge-strong);
   padding-bottom: 1px;
 }
 .alt-os a:hover { color: var(--accent-bright); border-color: var(--accent); }
+.alt-os svg { width: 14px; height: 14px; flex: none; }
 
 .spec-strip {
   display: grid;
