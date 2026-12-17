@@ -730,6 +730,9 @@ code {
   background: var(--surface);
 }
 
+.cap-swatches { display: flex; gap: 8px; margin-top: 14px; }
+.cap-swatches i { width: 22px; height: 22px; border-radius: 50%; background: var(--c); border: 1px solid var(--edge); }
+
 /* Exact platform-matching Traffic Card (mirrors macOS / Windows / Android app UI) */
 .app-traffic-card {
   margin-top: 18px;

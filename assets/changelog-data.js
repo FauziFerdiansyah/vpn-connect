@@ -3,6 +3,7 @@ var CHANGELOG = {
   mac: {
     repo: 'https://github.com/FauziFerdiansyah/vpn-connect-mac/releases',
     entries: [
+      { v: '1.1.0', en: ['Multiple VPN profiles: add servers in Settings > Profile, give each an optional name, and switch from the menu bar panel or Settings', 'Each profile can pick its own color theme (orange, blue, purple, red, yellow, green, gray) that the whole app follows, applied instantly whether connected or not', 'Switching profiles while connected disconnects and reconnects to the chosen profile'], id: ['Multi profil VPN: tambah server di Pengaturan > Profil, beri nama opsional, dan pindah dari panel menu bar atau Pengaturan', 'Setiap profil bisa memilih warna tema sendiri (oren, biru, ungu, merah, kuning, hijau, abu) yang diikuti seluruh aplikasi, langsung diterapkan baik saat tersambung maupun terputus', 'Pindah profil saat tersambung akan memutus lalu menyambung ke profil yang dipilih'] },
       { v: '1.0.19', en: ['Settings and the log warn when the installed OpenVPN is older than 2.7, which cannot apply the VPN DNS, and show the command to update it'], id: ['Pengaturan dan log memberi peringatan bila OpenVPN yang terpasang di bawah 2.7, yang belum bisa memasang DNS VPN, lengkap dengan perintah untuk memperbaruinya'] },
       { v: '1.0.18', en: ['Fixed VPN-only sites not opening while connected after switching between Wi-Fi and Ethernet: the VPN DNS now follows the network macOS is using', 'Disconnecting puts back the original DNS on the exact network it was taken from, so Wi-Fi no longer keeps the VPN DNS afterwards'], id: ['Situs khusus VPN kini tetap terbuka setelah pindah antara Wi-Fi dan Ethernet: DNS VPN ikut jaringan yang sedang dipakai macOS', 'Saat VPN diputus, DNS asli dikembalikan tepat ke jaringan asalnya, jadi Wi-Fi tidak lagi tertinggal memakai DNS VPN'] },
       { v: '1.0.17', en: ['Optional Touch ID or password check before the VPN connects, from Settings > Behavior'], id: ['Opsi verifikasi Touch ID atau password sebelum VPN tersambung, di Pengaturan > Perilaku'] },
@@ -24,6 +25,7 @@ var CHANGELOG = {
   win: {
     repo: 'https://github.com/FauziFerdiansyah/vpn-connect-win/releases',
     entries: [
+      { v: '1.2.0', en: ['Multiple VPN profiles: add servers in Settings > Profile, give each an optional name, and switch from the tray panel or Settings', 'Each profile can pick its own color theme (orange, blue, purple, red, yellow, green, gray) that the whole app follows, applied instantly whether connected or not', 'Switching profiles while connected disconnects and reconnects to the chosen profile'], id: ['Multi profil VPN: tambah server di Pengaturan > Profil, beri nama opsional, dan pindah dari panel tray atau Pengaturan', 'Setiap profil bisa memilih warna tema sendiri (oren, biru, ungu, merah, kuning, hijau, abu) yang diikuti seluruh aplikasi, langsung diterapkan baik saat tersambung maupun terputus', 'Pindah profil saat tersambung akan memutus lalu menyambung ke profil yang dipilih'] },
       { v: '1.1.0', en: ['Optional Windows Hello lock: connecting can ask for your face, fingerprint, or Windows PIN first', 'The app now runs on modern .NET 8, so Windows 10 or newer is required'], id: ['Kunci Windows Hello opsional: menyambung bisa meminta wajah, sidik jari, atau PIN Windows dulu', 'App kini berjalan di .NET 8 modern, jadi butuh Windows 10 atau lebih baru'] },
       { v: '1.0.16', en: ['Settings scrolls smoothly again while the VPN is connected; the ambient drift repaints at a lighter rate', 'The check button now only shows when it can actually run'], id: ['Pengaturan kembali gulir halus saat VPN tersambung; animasi latar digambar ulang lebih ringan', 'Tombol cek update kini hanya tampil saat bisa dipakai'] },
       { v: '1.0.15', en: ['The Settings backdrop animates like the tray panel while the VPN is connected', 'When an update is available, only "Update now" is shown; "Check for updates" comes back after it is installed or a newer release appears'], id: ['Latar Pengaturan ikut bergerak seperti panel tray saat VPN tersambung', 'Saat ada versi baru hanya "Perbarui sekarang" yang tampil; "Cek update" kembali setelah terpasang atau ada rilis lebih baru'] },
@@ -42,6 +44,7 @@ var CHANGELOG = {
   android: {
     repo: 'https://github.com/FauziFerdiansyah/vpn-connect-android/releases',
     entries: [
+      { v: '1.20', en: ['Multiple VPN profiles: add servers in Settings > Profile, give each an optional name, and switch from the main panel or Settings', 'Each profile can pick its own color theme (orange, blue, purple, red, yellow, green, gray) that the whole app follows, applied instantly whether connected or not', 'Switching profiles while connected disconnects and reconnects to the chosen profile'], id: ['Multi profil VPN: tambah server di Pengaturan > Profil, beri nama opsional, dan pindah dari panel utama atau Pengaturan', 'Setiap profil bisa memilih warna tema sendiri (oren, biru, ungu, merah, kuning, hijau, abu) yang diikuti seluruh aplikasi, langsung diterapkan baik saat tersambung maupun terputus', 'Pindah profil saat tersambung akan memutus lalu menyambung ke profil yang dipilih'] },
       { v: '1.19', en: ['Optional fingerprint or PIN check before the VPN connects'], id: ['Opsi verifikasi sidik jari atau PIN sebelum VPN tersambung'] },
       { v: '1.18', en: ['Settings scrolling is smoother while the VPN is connected'], id: ['Gulir Pengaturan lebih halus saat VPN tersambung'] },
       { v: '1.17', en: ['The Settings backdrop animates like the main screen while the VPN is connected'], id: ['Latar Pengaturan ikut bergerak seperti layar utama saat VPN tersambung'] },
@@ -58,7 +61,7 @@ var CHANGELOG = {
 };
 
 /* Changelog mirrors GitHub Releases live so it never needs a manual edit; the embedded data above is the
-   offline/rate-limit fallback. Live release notes already carry both languages, so they render as-is. */
+   offline/rate-limit fallback. */
 var clLive = {};
 var clEsc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
 
@@ -72,21 +75,26 @@ function fetchChangelog(platform) {
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (rs) {
       if (!rs || !rs.length) { clLive[platform] = null; return; }
-      var entries = rs.map(function (rel) {
+      var known = {};
+      data.entries.forEach(function (e) { known[e.v] = 1; });
+      // Embedded entries already carry clean per-language lines; live notes only fill in releases not listed yet.
+      // Only bullet lines count, and "English / Indonesia" bullets are split per language.
+      var fresh = rs.map(function (rel) {
+        var v = (rel.tag_name || '').replace(/^v/, '');
+        var bullets = (rel.body || '').split(/\r?\n/)
+          .filter(function (l) { return /^\s*[-*]\s+/.test(l); })
+          .map(function (l) { return clEsc(l.replace(/^\s*[-*]\s+/, '').trim()); })
+          .filter(Boolean);
+        var pairs = bullets.map(function (l) { return l.split(' / '); });
         return {
-          v: (rel.tag_name || '').replace(/^v/, ''),
-          lines: (rel.body || '').split(/\r?\n/)
-            .map(function (l) { return l.replace(/^[-*]\s+/, '').trim(); })
-            .filter(Boolean).map(clEsc),
+          v: v,
+          en: pairs.map(function (x) { return x[0]; }),
+          id: pairs.map(function (x) { return x[x.length - 1]; }),
         };
-      }).filter(function (e) { return e.v && e.lines.length; });
-      if (!entries.length) { clLive[platform] = null; return; }
-      var liveVers = {};
-      entries.forEach(function (e) { liveVers[e.v] = 1; });
-      data.entries = entries
-        .map(function (e) { return { v: e.v, en: e.lines, id: e.lines }; })
-        .concat(data.entries.filter(function (e) { return !liveVers[e.v]; }));
+      }).filter(function (e) { return e.v && e.en.length && !known[e.v]; });
       clLive[platform] = 'live';
+      if (!fresh.length) return;
+      data.entries = fresh.concat(data.entries);
       var pressed = document.querySelector('[data-cl][aria-pressed="true"]');
       if (pressed && pressed.getAttribute('data-cl') === platform) renderChangelog(platform);
     })

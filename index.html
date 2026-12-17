@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
 <title>VPN Connect — OpenVPN Client for macOS, Windows &amp; Android</title>
-<meta name="description" content="VPN Connect is a free, open-source OpenVPN SCRV1 + TOTP client for macOS, Windows, and Android with sleep-safe reconnects, a live 60-second traffic graph, emulator HTTP relay, encrypted .vpnc backups, and verified in-app updates.">
+<meta name="description" content="VPN Connect is a free, open-source OpenVPN SCRV1 + TOTP client for macOS, Windows, and Android with multiple VPN profiles, sleep-safe reconnects, a live 60-second traffic graph, emulator HTTP relay, encrypted .vpnc backups, and verified in-app updates.">
 <meta name="keywords" content="VPN Connect, OpenVPN client, OpenVPN TOTP, SCRV1, macOS OpenVPN, Windows OpenVPN, Android OpenVPN, split tunneling, encrypted vpnc backup, emulator VPN proxy">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="Fauzi Ferdiansyah">
@@ -61,11 +61,11 @@
       "@type": "SoftwareApplication",
       "@id": "https://fauzi.is-a.dev/vpn-connect/#app",
       "name": "VPN Connect",
-      "softwareVersion": "1.0.19",
+      "softwareVersion": "1.1.0",
       "operatingSystem": "macOS 13+, Windows 8.1 / 10 / 11, Android 12+",
       "applicationCategory": "SecurityApplication",
       "applicationSubCategory": "VPN Client",
-      "description": "Free, open-source native OpenVPN SCRV1 + TOTP client with sleep-safe reconnects, live 60-second traffic graph, emulator HTTP relay, encrypted .vpnc backups, Android split tunneling, and verified in-app updates.",
+      "description": "Free, open-source native OpenVPN SCRV1 + TOTP client with multiple VPN profiles and per-profile themes, sleep-safe reconnects, live 60-second traffic graph, emulator HTTP relay, encrypted .vpnc backups, Android split tunneling, and verified in-app updates.",
       "featureList": [
         "OpenVPN SCRV1 username, password, and TOTP over local management socket",
         "Connects without manually typing an OTP; the app computes TOTP itself",
@@ -101,7 +101,7 @@
   } catch (e) {}
 </script>
 <link rel="stylesheet" href="assets/aos.css?v=0557d374">
-<link rel="stylesheet" href="assets/site.css?v=62827eba">
+<link rel="stylesheet" href="assets/site.css?v=f18aead9">
 </head>
 <body data-page="home">
 
@@ -228,7 +228,7 @@
             </div>
             <div>
               <h3>macOS</h3>
-              <span class="dl-ver">v1.0.19</span>
+              <span class="dl-ver">v1.1.0</span>
             </div>
           </div>
           <div class="dl-copy">
@@ -252,7 +252,7 @@
             </div>
             <div>
               <h3>Windows</h3>
-              <span class="dl-ver">v1.1.0</span>
+              <span class="dl-ver">v1.2.0</span>
             </div>
           </div>
           <div class="dl-copy">
@@ -276,7 +276,7 @@
             </div>
             <div>
               <h3>Android</h3>
-              <span class="dl-ver">v1.19</span>
+              <span class="dl-ver">v1.20</span>
             </div>
           </div>
           <div class="dl-copy">
@@ -401,6 +401,16 @@
             <span class="cap-tag">SCRV1 · RFC 6238 TOTP · management socket</span>
           </div>
         </article>
+
+        <article class="cap-item" data-aos="zoom-in-up" data-aos-delay="180">
+          <span class="cap-num">08</span>
+          <div class="cap-body">
+            <h3 data-i18n="f8-t">Several VPN accounts, one app, a color for each</h3>
+            <p data-i18n="f8-p">Have more than one VPN? Add each as a profile with an optional name, then switch from the panel in one click; a connected session reconnects to the new profile by itself. Every profile picks its own theme color, and the whole app follows it instantly. With a single VPN nothing changes.</p>
+            <div class="cap-swatches" aria-hidden="true"><i style="--c:#ff7a00"></i><i style="--c:#1f6feb"></i><i style="--c:#7c3aed"></i><i style="--c:#d32f2f"></i><i style="--c:#f5b800"></i><i style="--c:#1e7a38"></i><i style="--c:#5f5f66"></i></div>
+            <span class="cap-tag">multi-profile · per-profile secrets · 7 accents</span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -442,6 +452,14 @@
 
       <div class="faq-list">
         <details class="faq-item" open data-aos="flip-up" data-aos-delay="0">
+          <summary>
+            <span data-i18n="q-profiles">Can I use more than one VPN account?</span>
+            <span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </summary>
+          <div class="faq-ans"><p data-i18n="a-profiles">Yes, from macOS 1.1.0, Windows 1.2.0, and Android 1.20. Open Settings &gt; Profile and tap Add profile; each one keeps its own server, .ovpn file, username, password, TOTP seed, optional name, and theme color. Once you have two or more, a profile picker appears in the panel. One tunnel runs at a time, so switching while connected disconnects and reconnects to the chosen profile. Your existing setup becomes the first profile automatically.</p></div>
+        </details>
+
+        <details class="faq-item" data-aos="flip-up" data-aos-delay="70">
           <summary>
             <span data-i18n="q-emulator">Does the VPN cover an Android emulator on my PC or Mac?</span>
             <span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
@@ -504,7 +522,7 @@
           <span>VPN Connect</span>
         </a>
         <p class="foot-brand-copy" data-i18n="foot-brand-p">OpenVPN SCRV1 + TOTP client for macOS, Windows, and Android. Zero telemetry, zero subscriptions.</p>
-        <span class="foot-status"><i></i><span data-i18n="foot-status">macOS 1.0.19 · Windows 1.1.0 · Android 1.19</span></span>
+        <span class="foot-status"><i></i><span data-i18n="foot-status">macOS 1.1.0 · Windows 1.2.0 · Android 1.20</span></span>
       </div>
       <div class="foot-col">
         <b data-i18n="foot-get">Download</b>
@@ -542,8 +560,8 @@
 <script src="assets/ambient.js?v=53d298ce"></script>
 <script src="assets/motion.js?v=3738908d"></script>
 <script src="assets/wordmark.js?v=f0b974c3"></script>
-<script src="assets/changelog-data.js?v=ae513cab"></script>
-<script src="assets/site.js?v=fd9abecd"></script>
+<script src="assets/changelog-data.js?v=e7d38667"></script>
+<script src="assets/site.js?v=3d135bb2"></script>
 <script>
   renderChangelog('mac');
   var clHost = document.getElementById('cl-list');

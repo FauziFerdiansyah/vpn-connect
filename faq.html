@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
 <title>FAQ — VPN Connect</title>
-<meta name="description" content="VPN Connect FAQ: emulator HTTP relay, UDP vs TCP, credentials storage, restoring the internet after a drop, encrypted .vpnc backups, and in-app updates.">
+<meta name="description" content="VPN Connect FAQ: multiple VPN profiles, emulator HTTP relay, UDP vs TCP, credentials storage, restoring the internet after a drop, encrypted .vpnc backups, and in-app updates.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://fauzi.is-a.dev/vpn-connect/faq.html">
 <link rel="manifest" href="manifest.webmanifest">
@@ -29,6 +29,11 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I use more than one VPN account?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, from macOS 1.1.0, Windows 1.2.0, and Android 1.20. Settings > Profile > Add profile; each profile keeps its own server, .ovpn file, username, password, TOTP seed, optional name, and theme color. One tunnel runs at a time; switching while connected reconnects to the chosen profile." }
+        },
         {
           "@type": "Question",
           "name": "Does the VPN cover an Android emulator on my PC or Mac?",
@@ -61,7 +66,7 @@
   } catch (e) {}
 </script>
 <link rel="stylesheet" href="assets/aos.css?v=0557d374">
-<link rel="stylesheet" href="assets/site.css?v=62827eba">
+<link rel="stylesheet" href="assets/site.css?v=f18aead9">
 </head>
 <body data-page="faq">
 
@@ -123,6 +128,15 @@
       </div>
     </details>
     <details class="faq-item">
+      <summary><span>Can I use more than one VPN account?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans">
+        <p>Yes, from macOS 1.1.0, Windows 1.2.0, and Android 1.20. Open <b>Settings &gt; Profile</b> and choose <b>Add profile</b>. Each profile keeps its own server, port, protocol, <code>.ovpn</code> file, username, password, and TOTP seed, plus an optional name and its own theme color.</p>
+        <p>The name is optional: without one the profile shows as <code>username@server</code>. Once there are two or more profiles, a picker appears in the panel; with a single VPN the app looks exactly as before.</p>
+        <p>One tunnel runs at a time. Switching while connected disconnects and reconnects to the chosen profile. The color you pick for a profile repaints the whole app immediately, connected or not, and the download graph uses it at high contrast while upload stays gray.</p>
+        <p>Passwords and seeds stay per profile in the same protected storage as before (Keychain, DPAPI, private app storage). Your existing setup becomes the first profile automatically, and a <code>.vpnc</code> backup exports or restores the active profile, including its name and color.</p>
+      </div>
+    </details>
+    <details class="faq-item">
       <summary><span>Does the macOS DMG include OpenVPN?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="faq-ans"><p>No. On macOS you install OpenVPN yourself from Homebrew: <code>brew install openvpn</code>. Use version 2.7 or later (<code>openvpn --version</code>); with an older one the VPN connects but its DNS is not applied, so VPN-only sites will not open. Update with <code>brew upgrade openvpn</code>. The Windows installer and the Android APK already include their OpenVPN.</p></div>
     </details>
@@ -176,6 +190,15 @@
         <p><b>Bridged atau virtual switch</b> (MuMu, WSA, BlueStacks 5 Hyper-V, Parallels mode bridged): emulator berdiri sejajar dengan komputer di jaringan dan melewati tabel routing-nya sepenuhnya, jadi VPN desktop mana pun tidak bisa melihat trafiknya.</p>
         <p>Untuk kasus kedua, buka <b>Pengaturan &gt; Jaringan &gt; Bagikan VPN ke emulator</b> (Mac dan Windows). App menjalankan proxy HTTP kecil, menampilkan alamat dan port (<code>8866</code>) untuk diisi di pengaturan proxy emulator, dan trafik HTTP/HTTPS emulator lalu keluar lewat host dan masuk tunnel. Matikan lagi setelah selesai, karena selama aktif siapa pun di jaringan lokal yang sama bisa memakainya.</p>
         <p>Catatan: proxy HTTP meneruskan trafik TCP/HTTP/HTTPS, bukan paket UDP mentah—meski tunnel OpenVPN-nya sendiri memakai UDP. Di Windows, pertama kali dinyalakan firewall mungkin meminta izin sekali.</p>
+      </div>
+    </details>
+    <details class="faq-item">
+      <summary><span>Bisakah memakai lebih dari satu akun VPN?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans">
+        <p>Bisa, mulai macOS 1.1.0, Windows 1.2.0, dan Android 1.20. Buka <b>Pengaturan &gt; Profil</b> lalu pilih <b>Tambah profil</b>. Tiap profil menyimpan server, port, protokol, berkas <code>.ovpn</code>, nama pengguna, kata sandi, dan seed TOTP sendiri, ditambah nama opsional dan warna temanya sendiri.</p>
+        <p>Nama tidak wajib: tanpa nama, profil tampil sebagai <code>nama-pengguna@server</code>. Begitu ada dua profil atau lebih, pemilih profil muncul di panel; dengan satu VPN tampilan app sama seperti sebelumnya.</p>
+        <p>Hanya satu tunnel yang berjalan dalam satu waktu. Pindah profil saat tersambung akan memutus lalu menyambung ke profil yang dipilih. Warna yang dipilih untuk profil langsung mewarnai seluruh app, baik tersambung maupun tidak, dan grafik unduh memakainya dengan kontras tinggi sementara unggah tetap abu-abu.</p>
+        <p>Kata sandi dan seed tersimpan per profil di penyimpanan terlindungi yang sama seperti sebelumnya (Keychain, DPAPI, penyimpanan privat app). Pengaturan lama otomatis menjadi profil pertama, dan cadangan <code>.vpnc</code> mengekspor atau memulihkan profil aktif, termasuk nama dan warnanya.</p>
       </div>
     </details>
     <details class="faq-item">
@@ -267,6 +290,6 @@
 <script src="assets/ambient.js?v=53d298ce"></script>
 <script src="assets/motion.js?v=3738908d"></script>
 <script src="assets/wordmark.js?v=f0b974c3"></script>
-<script src="assets/site.js?v=fd9abecd"></script>
+<script src="assets/site.js?v=3d135bb2"></script>
 </body>
 </html>
