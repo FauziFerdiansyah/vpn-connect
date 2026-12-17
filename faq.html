@@ -123,6 +123,10 @@
       </div>
     </details>
     <details class="faq-item">
+      <summary><span>Does the macOS DMG include OpenVPN?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans"><p>No. On macOS you install OpenVPN yourself from Homebrew: <code>brew install openvpn</code>. Use version 2.7 or later (<code>openvpn --version</code>); with an older one the VPN connects but its DNS is not applied, so VPN-only sites will not open. Update with <code>brew upgrade openvpn</code>. The Windows installer and the Android APK already include their OpenVPN.</p></div>
+    </details>
+    <details class="faq-item">
       <summary><span>UDP or TCP, which should I pick?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="faq-ans">
         <p>Match it to your profile and server. If the <code>remote</code> line in your <code>.ovpn</code> says <code>proto udp</code>, pick UDP; if it says tcp, pick TCP. UDP is usually faster and is the OpenVPN default; TCP survives networks that block or throttle UDP.</p>
@@ -173,6 +177,10 @@
         <p>Untuk kasus kedua, buka <b>Pengaturan &gt; Jaringan &gt; Bagikan VPN ke emulator</b> (Mac dan Windows). App menjalankan proxy HTTP kecil, menampilkan alamat dan port (<code>8866</code>) untuk diisi di pengaturan proxy emulator, dan trafik HTTP/HTTPS emulator lalu keluar lewat host dan masuk tunnel. Matikan lagi setelah selesai, karena selama aktif siapa pun di jaringan lokal yang sama bisa memakainya.</p>
         <p>Catatan: proxy HTTP meneruskan trafik TCP/HTTP/HTTPS, bukan paket UDP mentah—meski tunnel OpenVPN-nya sendiri memakai UDP. Di Windows, pertama kali dinyalakan firewall mungkin meminta izin sekali.</p>
       </div>
+    </details>
+    <details class="faq-item">
+      <summary><span>Apakah DMG macOS sudah termasuk OpenVPN?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="faq-ans"><p>Belum. Di macOS kamu memasang OpenVPN sendiri lewat Homebrew: <code>brew install openvpn</code>. Pakai versi 2.7 ke atas (<code>openvpn --version</code>); dengan versi lama VPN tetap tersambung tapi DNS-nya tidak terpasang, jadi situs khusus VPN tidak terbuka. Perbarui dengan <code>brew upgrade openvpn</code>. Installer Windows dan APK Android sudah menyertakan OpenVPN-nya masing-masing.</p></div>
     </details>
     <details class="faq-item">
       <summary><span>UDP atau TCP, mana yang harus dipilih?</span><span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
@@ -259,6 +267,6 @@
 <script src="assets/ambient.js?v=53d298ce"></script>
 <script src="assets/motion.js?v=3738908d"></script>
 <script src="assets/wordmark.js?v=f0b974c3"></script>
-<script src="assets/site.js?v=7297360f"></script>
+<script src="assets/site.js?v=fd9abecd"></script>
 </body>
 </html>
